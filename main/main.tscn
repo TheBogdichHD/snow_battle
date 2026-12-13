@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://cyfhw445f4w0v"]
+
+[ext_resource type="Script" uid="uid://c5t8v7uqjf1ia" path="res://main/main.gd" id="1_37itx"]
+[ext_resource type="Material" uid="uid://becyo36svkmbm" path="res://main/hand_material.tres" id="3_5ytic"]
+[ext_resource type="Script" uid="uid://brtqnlvt0usuj" path="res://main/raycast.gd" id="4_rjdwo"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tvdja"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_x0hsf"]
+sky_material = SubResource("ProceduralSkyMaterial_tvdja")
+
+[sub_resource type="Environment" id="Environment_fjqtr"]
+background_mode = 2
+sky = SubResource("Sky_x0hsf")
+tonemap_mode = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fjd07"]
+top_radius = 0.005
+bottom_radius = 0.005
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tfb28"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_d5lax"]
+top_radius = 0.005
+bottom_radius = 0.005
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k6edk"]
+
+[node name="Main" type="Node3D" unique_id=1621876565]
+script = ExtResource("1_37itx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=744869973]
+transform = Transform3D(0.924573, 0.227053, -0.305961, 0, 0.803036, 0.595931, 0.381006, -0.550981, 0.742465, 0, 3.85782, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=363309352]
+environment = SubResource("Environment_fjqtr")
+
+[node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=2094485805]
+
+[node name="LeftController" type="XRController3D" parent="XROrigin3D" unique_id=1354356167]
+tracker = &"left_hand"
+
+[node name="RightController" type="XRController3D" parent="XROrigin3D" unique_id=783473012]
+tracker = &"right_hand"
+
+[node name="LeftHandAimController" type="XRController3D" parent="XROrigin3D" unique_id=2093998992]
+tracker = &"/user/fbhandaim/left"
+
+[node name="RayCast3D" type="RayCast3D" parent="XROrigin3D/LeftHandAimController" unique_id=1341349204]
+target_position = Vector3(0, 0, -10)
+script = ExtResource("4_rjdwo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftHandAimController/RayCast3D" unique_id=1201871035]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_fjd07")
+surface_material_override/0 = SubResource("StandardMaterial3D_tfb28")
+
+[node name="RightHandAimController" type="XRController3D" parent="XROrigin3D" unique_id=333667263]
+tracker = &"/user/fbhandaim/right"
+
+[node name="RayCast3D" type="RayCast3D" parent="XROrigin3D/RightHandAimController" unique_id=449381146]
+target_position = Vector3(0, 0, -10)
+script = ExtResource("4_rjdwo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightHandAimController/RayCast3D" unique_id=2089405430]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_d5lax")
+surface_material_override/0 = SubResource("StandardMaterial3D_k6edk")
+
+[node name="LeftHandTracker" type="XRNode3D" parent="XROrigin3D" unique_id=1751105804]
+tracker = &"/user/hand_tracker/left"
+show_when_tracked = true
+
+[node name="OpenXRFbHandTrackingMesh" type="OpenXRFbHandTrackingMesh" parent="XROrigin3D/LeftHandTracker" unique_id=526439814]
+material = ExtResource("3_5ytic")
+
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/LeftHandTracker/OpenXRFbHandTrackingMesh" unique_id=720090029]
+
+[node name="RightHandTracker" type="XRNode3D" parent="XROrigin3D" unique_id=2105002314]
+tracker = &"/user/hand_tracker/right"
+
+[node name="OpenXRFbHandTrackingMesh" type="OpenXRFbHandTrackingMesh" parent="XROrigin3D/RightHandTracker" unique_id=1865254051]
+hand = 1
+material = ExtResource("3_5ytic")
+bones/0/name = "RightPalm"
+bones/1/name = "RightHand"
+bones/2/name = "RightThumbMetacarpal"
+bones/3/name = "RightThumbProximal"
+bones/4/name = "RightThumbDistal"
+bones/5/name = "RightThumbTip"
+bones/6/name = "RightIndexMetacarpal"
+bones/7/name = "RightIndexProximal"
+bones/8/name = "RightIndexIntermediate"
+bones/9/name = "RightIndexDistal"
+bones/10/name = "RightIndexTip"
+bones/11/name = "RightMiddleMetacarpal"
+bones/12/name = "RightMiddleProximal"
+bones/13/name = "RightMiddleIntermediate"
+bones/14/name = "RightMiddleDistal"
+bones/15/name = "RightMiddleTip"
+bones/16/name = "RightRingMetacarpal"
+bones/17/name = "RightRingProximal"
+bones/18/name = "RightRingIntermediate"
+bones/19/name = "RightRingDistal"
+bones/20/name = "RightRingTip"
+bones/21/name = "RightLittleMetacarpal"
+bones/22/name = "RightLittleProximal"
+bones/23/name = "RightLittleIntermediate"
+bones/24/name = "RightLittleDistal"
+bones/25/name = "RightLittleTip"
+
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/RightHandTracker/OpenXRFbHandTrackingMesh" unique_id=178481962]
+hand_tracker = &"/user/hand_tracker/right"
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=763553444]
+
+[node name="World" type="Node" parent="." unique_id=1363497586]
+
+[connection signal="button_pressed" from="XROrigin3D/LeftController" to="." method="_on_left_controller_button_pressed"]
+[connection signal="button_released" from="XROrigin3D/LeftController" to="." method="_on_left_controller_button_released"]
+[connection signal="button_pressed" from="XROrigin3D/RightController" to="." method="_on_right_controller_button_pressed"]
+[connection signal="button_released" from="XROrigin3D/RightController" to="." method="_on_right_controller_button_released"]
+[connection signal="button_pressed" from="XROrigin3D/LeftHandAimController" to="." method="_on_left_hand_aim_controller_button_pressed"]
+[connection signal="button_released" from="XROrigin3D/LeftHandAimController" to="." method="_on_left_hand_aim_controller_button_released"]
+[connection signal="input_float_changed" from="XROrigin3D/LeftHandAimController" to="." method="_on_left_hand_aim_controller_input_float_changed"]
+[connection signal="button_pressed" from="XROrigin3D/RightHandAimController" to="." method="_on_right_hand_aim_controller_button_pressed"]
+[connection signal="button_released" from="XROrigin3D/RightHandAimController" to="." method="_on_right_hand_aim_controller_button_released"]
+[connection signal="input_float_changed" from="XROrigin3D/RightHandAimController" to="." method="_on_right_hand_aim_controller_input_float_changed"]

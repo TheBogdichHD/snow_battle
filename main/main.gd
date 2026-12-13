@@ -1,6 +1,6 @@
 extends StartXR
 
-const CAPSULE_MATERIAL = preload("res://capsule_material.tres")
+const CAPSULE_MATERIAL = preload("res://main/capsule_material.tres")
 
 @onready var left_hand_aim_controller: XRController3D = $XROrigin3D/LeftHandAimController
 @onready var right_hand_aim_controller: XRController3D = $XROrigin3D/RightHandAimController
