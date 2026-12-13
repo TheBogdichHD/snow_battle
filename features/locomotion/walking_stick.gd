@@ -3,7 +3,7 @@ extends XRToolsMovementProvider
 
 ## Walking-stick movement provider
 ##
-## Stick tip = hand + down * (head_height * stick_length_factor). The tip
+## Stick tip = hand + down * stick_length. The tip
 ## touches the floor when near y=0. Only downward-moving touching sticks push.
 ## Push translates the player opposite the hand delta; releasing slides with
 ## the accumulated velocity. Two parallel sticks pushed down fast = jump.
@@ -13,7 +13,7 @@ extends XRToolsMovementProvider
 @export var order: int = 12
 
 @export_group("Sticks")
-@export var stick_length_factor: float = 0.68
+@export var stick_length: float = 0.6
 @export var stick_skin: float = 0.08
 @export var floor_height: float = 0.0
 @export var start_enabled: bool = true
@@ -21,6 +21,7 @@ extends XRToolsMovementProvider
 @export var regain_grace: float = 0.25
 @export var regain_lift: float = 0.06
 @export var reacquire_jump: float = 1.0
+@export var tracking_loss_grace: float = 0.3
 @export var show_stick: bool = true
 
 @export_group("Moving")
@@ -41,6 +42,10 @@ extends XRToolsMovementProvider
 
 @onready var _left_controller: XRController3D = XRHelpers.get_left_controller(self)
 @onready var _right_controller: XRController3D = XRHelpers.get_right_controller(self)
+@onready var _stick_visuals: Array[MeshInstance3D] = [
+	$WalkingStickVisual0,
+	$WalkingStickVisual1,
+]
 
 var _controllers: Array[XRController3D] = []
 var _sticks: Array[MeshInstance3D] = []
@@ -58,6 +63,9 @@ var _was_active: Array[bool] = []
 var _must_lift: Array[bool] = []
 var _regain_time: Array[float] = []
 var _has_tracked: Array[bool] = []
+var _replant_pending: Array[bool] = []
+var _hand_trackers := [null, null]
+var _loss_time := [0.0, 0.0]
 
 var _stick_length := 0.0
 var _pushing_velocity := Vector3.ZERO
@@ -90,30 +98,13 @@ func _ready() -> void:
 		_must_lift.append(false)
 		_regain_time.append(0.0)
 		_has_tracked.append(false)
-		if show_stick:
-			_create_stick(i)
-
-
-func _create_stick(index: int) -> void:
-	var material := StandardMaterial3D.new()
-	material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	material.albedo_color = Color(1, 1, 1, 0.2)
-	material.roughness = 0.35
-	_stick_materials.append(material)
-
-	var stick := MeshInstance3D.new()
-	stick.name = "WalkingStickVisual%d" % index
-	var mesh := CylinderMesh.new()
-	mesh.top_radius = 0.007
-	mesh.bottom_radius = 0.009
-	mesh.height = 1.0
-	mesh.radial_segments = 6
-	mesh.rings = 1
-	stick.mesh = mesh
-	stick.material_override = material
-	stick.visible = false
-	add_child(stick)
-	_sticks.append(stick)
+		_replant_pending.append(false)
+	if show_stick:
+		for i in mini(_controllers.size(), _stick_visuals.size()):
+			var stick: MeshInstance3D = _stick_visuals[i]
+			stick.visible = false
+			_sticks.append(stick)
+			_stick_materials.append(stick.material_override as StandardMaterial3D)
 
 
 func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bool) -> bool:
@@ -122,8 +113,13 @@ func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bo
 		return false
 
 	_update_toggles()
+	for i in _controllers.size():
+		if _hand_tracking_available(i):
+			_loss_time[i] = 0.0
+		else:
+			_loss_time[i] += delta
 	if _stick_length <= 0.01:
-		_stick_length = maxf(0.0, player_body.camera_node.position.y * stick_length_factor)
+		_stick_length = maxf(0.05, stick_length)
 
 	var push_count := 0
 	var instant := Vector3.ZERO
@@ -147,6 +143,17 @@ func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bo
 		_frame_delta[i] = Vector3.ZERO
 		var controller := _controllers[i]
 
+		# Stop driving movement the moment tracking drops, but keep the visual
+		# for tracking_loss_grace before hiding it.
+		if not _hand_tracking_available(i):
+			_touch[i] = false
+			_confidence[i] = 0
+			_state_velocity[i] = Vector3.ZERO
+			_replant_pending[i] = true
+			# If it comes back already planted, make it lift first.
+			_must_lift[i] = true
+			continue
+
 		if not _is_hand_active(i):
 			_touch[i] = false
 			_confidence[i] = 0
@@ -165,13 +172,16 @@ func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bo
 			_confidence[i] = 0
 			_state_velocity[i] = Vector3.ZERO
 			if _has_tracked[i]:
-				# Hand came back after tracking loss: wait, then require a lift.
+				# Hand came back after tracking loss: wait, then require a lift
+				# and a fresh re-plant before the stick can push again.
 				_regain_time[i] = now
 				_must_lift[i] = true
+				_replant_pending[i] = true
 			else:
 				_has_tracked[i] = true
 				_regain_time[i] = now - regain_grace
 				_must_lift[i] = false
+				_replant_pending[i] = false
 
 		if point.distance_to(_prev_point[i]) > reacquire_jump:
 			# Pose popped (tracking dropout or teleport): re-arm instead of pushing.
@@ -208,6 +218,14 @@ func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bo
 			_must_lift[i] = false
 		var regained := now - _regain_time[i] >= regain_grace
 		_touch[i] = regained and not _must_lift[i] and tip_world.y <= floor_height + stick_skin
+		if _touch[i] and _replant_pending[i]:
+			# First contact after the hands return is just the re-plant. It must
+			# not push or replace slide momentum; following strokes work again.
+			_replant_pending[i] = false
+			_touch[i] = false
+			_frame_delta[i] = Vector3.ZERO
+			_stuck[i] = false
+			continue
 		_frame_delta[i] = delta_vec
 
 		if not _touch[i]:
@@ -380,8 +398,26 @@ func _update_toggles() -> void:
 func _is_hand_active(index: int) -> bool:
 	if not _enabled_hands[index]:
 		return false
+	if not _has_tracked[index]:
+		return _hand_tracking_available(index)
+	return _loss_time[index] < tracking_loss_grace
+
+
+func _hand_tracking_available(index: int) -> bool:
 	var controller := _controllers[index]
-	return controller != null and controller.get_is_active()
+	if controller == null or not controller.get_is_active():
+		return false
+	return _hand_has_tracking(index)
+
+
+func _hand_has_tracking(index: int) -> bool:
+	var tracker: XRHandTracker = _hand_trackers[index]
+	if tracker == null:
+		var path := "/user/hand_tracker/left" if index == 0 else "/user/hand_tracker/right"
+		tracker = XRServer.get_tracker(path) as XRHandTracker
+		_hand_trackers[index] = tracker
+	# Without a hand tracker fall back to the controller's own active state.
+	return tracker == null or tracker.has_tracking_data
 
 
 func _update_sticks() -> void:
@@ -389,6 +425,11 @@ func _update_sticks() -> void:
 		return
 	for i in _sticks.size():
 		var stick := _sticks[i]
+		if not _hand_tracking_available(i):
+			# Freeze in place during the loss grace instead of following a
+			# stale/floor pose; hide once the grace expires.
+			stick.visible = _is_hand_active(i)
+			continue
 		if not _is_hand_active(i):
 			stick.visible = false
 			continue

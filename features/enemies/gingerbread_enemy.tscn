@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://models/gingerbread-man.glb" id="1_model"]
+[ext_resource type="Script" path="res://features/enemies/enemy.gd" id="2_script"]
+[ext_resource type="AudioStream" path="res://features/enemies/sounds/enemy_footsteps.tres" id="3_footsteps"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.3
+height = 1.0
+
+[node name="GingerbreadEnemy" type="CharacterBody3D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("2_script")
+max_health = 2
+move_speed = 1.5
+attack_range = 1.2
+separation_radius = 1.1
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+radius = 0.3
+height = 1.0
+path_desired_distance = 0.4
+target_desired_distance = 0.8
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+stream = ExtResource("3_footsteps")
+volume_db = -5.0
+unit_size = 4.0
+max_distance = 24.0

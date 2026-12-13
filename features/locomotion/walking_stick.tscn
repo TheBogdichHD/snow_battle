@@ -1,6 +1,33 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://c1uh0jnpw2dci"]
 
-[ext_resource type="Script" path="res://features/locomotion/walking_stick.gd" id="1_stick"]
+[ext_resource type="Script" uid="uid://wrn3b6ffe6x3" path="res://features/locomotion/walking_stick.gd" id="1_stick"]
 
-[node name="MovementWalkingStick" type="Node3D" groups=["movement_providers"]]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stick_a"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.2)
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_stick"]
+top_radius = 0.007
+bottom_radius = 0.009
+height = 1.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stick_b"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.2)
+roughness = 0.35
+
+[node name="MovementWalkingStick" type="Node3D" unique_id=1193043019 groups=["movement_providers"]]
 script = ExtResource("1_stick")
+
+[node name="WalkingStickVisual0" type="MeshInstance3D" parent="." unique_id=1832359635]
+visible = false
+material_override = SubResource("StandardMaterial3D_stick_a")
+mesh = SubResource("CylinderMesh_stick")
+
+[node name="WalkingStickVisual1" type="MeshInstance3D" parent="." unique_id=334818826]
+visible = false
+material_override = SubResource("StandardMaterial3D_stick_b")
+mesh = SubResource("CylinderMesh_stick")
