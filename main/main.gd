@@ -1,7 +1,7 @@
 extends StartXR
 
 ## Game shell: owns the XR rig and turns Meta hand-tracking aim input
-## into gameplay signals. Visual demo indicators live in hands_test.tscn.
+## into gameplay signals.
 
 signal gesture_started(hand: int, gesture: StringName)
 signal gesture_ended(hand: int, gesture: StringName)
@@ -17,8 +17,6 @@ const PINCH_FINGERS := {
 	&"little_pinch_strength": &"little",
 }
 
-@onready var left_hand_ray_cast: RayCast3D = $XROrigin3D/LeftHandAimController/RayCast3D
-@onready var right_hand_ray_cast: RayCast3D = $XROrigin3D/RightHandAimController/RayCast3D
 @onready var left_hand_skeleton: OpenXRFbHandTrackingMesh = $XROrigin3D/LeftHandTracker/OpenXRFbHandTrackingMesh
 @onready var right_hand_skeleton: OpenXRFbHandTrackingMesh = $XROrigin3D/RightHandTracker/OpenXRFbHandTrackingMesh
 
@@ -134,16 +132,8 @@ func _on_pinch_strength_changed(hand: int, input_name: StringName, value: float)
 
 
 func _on_gesture_pressed(hand: int, gesture: StringName) -> void:
-	if gesture == &"index_pinch" or gesture == &"tap_thumb":
-		_get_ray_cast(hand).is_active = true
 	gesture_started.emit(hand, gesture)
 
 
 func _on_gesture_released(hand: int, gesture: StringName) -> void:
-	if gesture == &"index_pinch" or gesture == &"tap_thumb":
-		_get_ray_cast(hand).is_active = false
 	gesture_ended.emit(hand, gesture)
-
-
-func _get_ray_cast(hand: int) -> RayCast3D:
-	return left_hand_ray_cast if hand == Hand.LEFT else right_hand_ray_cast

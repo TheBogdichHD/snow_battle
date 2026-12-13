@@ -56,7 +56,6 @@ var _frame_delta: Array[Vector3] = []
 var _state_velocity: Array[Vector3] = []
 var _confidence: Array[int] = []
 var _touch: Array[bool] = []
-var _stuck: Array[bool] = []
 var _enabled_hands: Array[bool] = []
 var _button_was_down: Array[bool] = []
 var _was_active: Array[bool] = []
@@ -91,7 +90,6 @@ func _ready() -> void:
 		_state_velocity.append(Vector3.ZERO)
 		_confidence.append(0)
 		_touch.append(false)
-		_stuck.append(false)
 		_enabled_hands.append(start_enabled)
 		_button_was_down.append(false)
 		_was_active.append(false)
@@ -224,12 +222,10 @@ func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bo
 			_replant_pending[i] = false
 			_touch[i] = false
 			_frame_delta[i] = Vector3.ZERO
-			_stuck[i] = false
 			continue
 		_frame_delta[i] = delta_vec
 
 		if not _touch[i]:
-			_stuck[i] = false
 			continue
 
 		var vertical_velocity := delta_vec.y / maxf(delta, 0.0001)
@@ -237,7 +233,6 @@ func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bo
 			push_count += 1
 			instant += instant_h
 
-		_stuck[i] = true
 
 	global = Vector3.ZERO
 	for i in _controllers.size():
@@ -280,7 +275,6 @@ func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bo
 		_pushing_velocity = Vector3.ZERO
 		for i in _controllers.size():
 			_confidence[i] = 0
-			_stuck[i] = false
 			_state_velocity[i] = Vector3.ZERO
 		push_count = 0
 	elif push_count > 0 and player_body.on_ground:

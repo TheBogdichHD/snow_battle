@@ -1,23 +1,16 @@
-[gd_resource type="AudioStreamRandomizer" load_steps=6 format=3]
+[gd_resource type="AudioStreamRandomizer" format=3 uid="uid://cdb3y3tpxcbuy"]
 
-[ext_resource type="AudioStream" path="res://features/enemies/sounds/punch.wav" id="1"]
-[ext_resource type="AudioStream" path="res://features/enemies/sounds/punch_2.wav" id="2"]
-[ext_resource type="AudioStream" path="res://features/enemies/sounds/punch_3.wav" id="3"]
-[ext_resource type="AudioStream" path="res://features/enemies/sounds/slap.wav" id="4"]
-[ext_resource type="AudioStream" path="res://features/enemies/sounds/kick.wav" id="5"]
+[ext_resource type="AudioStream" uid="uid://cyxxrkanlpbod" path="res://features/enemies/sounds/punch.wav" id="1"]
+[ext_resource type="AudioStream" uid="uid://c8dusuqpexkkt" path="res://features/enemies/sounds/punch_2.wav" id="2"]
+[ext_resource type="AudioStream" uid="uid://btwa6um0am34u" path="res://features/enemies/sounds/punch_3.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://d1t5jpi6dnvo1" path="res://features/enemies/sounds/slap.wav" id="4"]
+[ext_resource type="AudioStream" uid="uid://dc1m1pmxq7tlh" path="res://features/enemies/sounds/kick.wav" id="5"]
 
 [resource]
 playback_mode = 1
-random_pitch = 0.05
-random_volume_offset_db = 0.0
 streams_count = 5
 stream_0/stream = ExtResource("1")
-stream_0/weight = 1.0
 stream_1/stream = ExtResource("2")
-stream_1/weight = 1.0
 stream_2/stream = ExtResource("3")
-stream_2/weight = 1.0
 stream_3/stream = ExtResource("4")
-stream_3/weight = 1.0
 stream_4/stream = ExtResource("5")
-stream_4/weight = 1.0

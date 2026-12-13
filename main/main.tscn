@@ -25,9 +25,10 @@
 [ext_resource type="PackedScene" path="res://features/enemies/reindeer_enemy.tscn" id="27_reindeer_enemy"]
 [ext_resource type="PackedScene" path="res://features/enemies/gingerbread_enemy.tscn" id="28_gingerbread_enemy"]
 [ext_resource type="Script" uid="uid://blq57y0xprdwd" path="res://features/combat/player_health.gd" id="29_player_health"]
-[ext_resource type="AudioStream" path="res://features/enemies/sounds/player_hit.tres" id="30_player_hit"]
+[ext_resource type="AudioStream" uid="uid://cdb3y3tpxcbuy" path="res://features/enemies/sounds/player_hit.tres" id="30_player_hit"]
 [ext_resource type="Script" uid="uid://cm2o7pgdsa7st" path="res://features/ui/hand_health_ui.gd" id="31_health_ui"]
 [ext_resource type="Texture2D" uid="uid://ih7rtdfkrb7h" path="res://features/ui/heart.png" id="32_heart"]
+[ext_resource type="Script" uid="uid://cuxgn7uhxm2m3" path="res://features/combat/hand_shooter.gd" id="33_hand_shooter"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tvdja"]
 sky_top_color = Color(0.360784, 0.541176, 0.776471, 1)
@@ -170,7 +171,7 @@ pose = &"grip"
 tracker = &"right_hand"
 pose = &"grip"
 
-[node name="LeftHandAimController" type="XRController3D" parent="XROrigin3D" unique_id=2093998992]
+[node name="LeftHandAimController" type="XRController3D" parent="XROrigin3D" unique_id=2093998992 groups=["hand_aim_left"]]
 tracker = &"/user/fbhandaim/left"
 
 [node name="RayCast3D" type="RayCast3D" parent="XROrigin3D/LeftHandAimController" unique_id=1341349204]
@@ -184,7 +185,7 @@ visible = false
 mesh = SubResource("CylinderMesh_fjd07")
 surface_material_override/0 = SubResource("StandardMaterial3D_tfb28")
 
-[node name="RightHandAimController" type="XRController3D" parent="XROrigin3D" unique_id=333667263]
+[node name="RightHandAimController" type="XRController3D" parent="XROrigin3D" unique_id=333667263 groups=["hand_aim_right"]]
 tracker = &"/user/fbhandaim/right"
 
 [node name="RayCast3D" type="RayCast3D" parent="XROrigin3D/RightHandAimController" unique_id=449381146]
@@ -418,6 +419,10 @@ transform = Transform3D(-0.819152, 0, -0.573576, 0, 1, 0, 0.573576, 0, -0.819152
 [node name="GingerbreadEnemy1" parent="World/Enemies" unique_id=712005503 instance=ExtResource("28_gingerbread_enemy")]
 transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 6.5, 0, -8)
 
+[node name="HandShooter" type="Node3D" parent="." unique_id=1844014863]
+script = ExtResource("33_hand_shooter")
+
+[connection signal="gesture_started" from="." to="HandShooter" method="_on_gesture_started"]
 [connection signal="button_pressed" from="XROrigin3D/LeftController" to="." method="_on_left_controller_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/LeftController" to="." method="_on_left_controller_button_released"]
 [connection signal="button_pressed" from="XROrigin3D/RightController" to="." method="_on_right_controller_button_pressed"]
