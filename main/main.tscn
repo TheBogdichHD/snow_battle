@@ -3,10 +3,35 @@
 [ext_resource type="Script" uid="uid://c5t8v7uqjf1ia" path="res://main/main.gd" id="1_37itx"]
 [ext_resource type="Material" uid="uid://becyo36svkmbm" path="res://main/hand_material.tres" id="3_5ytic"]
 [ext_resource type="Script" uid="uid://brtqnlvt0usuj" path="res://main/raycast.gd" id="4_rjdwo"]
+[ext_resource type="PackedScene" path="res://features/enemies/snowman_enemy.tscn" id="5_enemy"]
+[ext_resource type="PackedScene" uid="uid://3ifjoqd44ki6" path="res://models/tree-snow-a.glb" id="6_tree_a"]
+[ext_resource type="PackedScene" uid="uid://ly3ald03c4qk" path="res://models/tree-snow-b.glb" id="7_tree_b"]
+[ext_resource type="PackedScene" uid="uid://mg2bvs2g8iti" path="res://models/tree-snow-c.glb" id="8_tree_c"]
+[ext_resource type="PackedScene" uid="uid://dfd5juq5s366w" path="res://models/rocks-medium.glb" id="9_rocks_m"]
+[ext_resource type="PackedScene" uid="uid://dmpsxxfnr2opm" path="res://models/rocks-small.glb" id="10_rocks_s"]
+[ext_resource type="PackedScene" uid="uid://cj2fi8m3qwq88" path="res://models/snow-bunker.glb" id="11_bunker"]
+[ext_resource type="PackedScene" uid="uid://cdy5r523dcv00" path="res://models/bench.glb" id="12_bench"]
+[ext_resource type="PackedScene" uid="uid://ci1r71nnyo86t" path="res://models/sled.glb" id="13_sled"]
+[ext_resource type="PackedScene" uid="uid://cp58e6tgyj0gk" path="res://models/reindeer.glb" id="14_reindeer"]
+[ext_resource type="PackedScene" uid="uid://bdqogheew2ftr" path="res://models/lantern.glb" id="15_lantern"]
+[ext_resource type="PackedScene" uid="uid://y3a2bhm0wttk" path="res://models/snow-flat-large.glb" id="16_snow_patch"]
+[ext_resource type="PackedScene" uid="uid://cc2lmtmbprkx5" path="res://models/snow-pile.glb" id="17_snow_pile"]
+[ext_resource type="PackedScene" uid="uid://dtr7cex3oh8dp" path="res://models/present-a-cube.glb" id="18_present_cube"]
+[ext_resource type="PackedScene" uid="uid://qsl6kr7b5imb" path="res://models/present-b-round.glb" id="19_present_round"]
+[ext_resource type="PackedScene" uid="uid://n3do6vg18fv0" path="res://models/nutcracker.glb" id="20_nutcracker"]
+[ext_resource type="PackedScene" uid="uid://b2j7fupura7g4" path="res://models/candy-cane-red.glb" id="21_cane_red"]
+[ext_resource type="Shader" uid="uid://v6jd5x2d5np5" path="res://main/snow_floor.gdshader" id="22_snow_shader"]
+[ext_resource type="PackedScene" path="res://features/locomotion/walking_stick.tscn" id="23_stick"]
+[ext_resource type="PackedScene" uid="uid://diyu06cw06syv" path="res://addons/godot-xr-tools/player/player_body.tscn" id="24_player_body"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tvdja"]
-sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
-ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+sky_top_color = Color(0.360784, 0.541176, 0.776471, 1)
+sky_horizon_color = Color(0.898039, 0.933333, 0.972549, 1)
+sky_curve = 0.12
+sky_energy_multiplier = 1.15
+ground_bottom_color = Color(0.867, 0.906, 0.953, 1)
+ground_horizon_color = Color(0.909804, 0.941176, 0.972549, 1)
+ground_curve = 0.08
 
 [sub_resource type="Sky" id="Sky_x0hsf"]
 sky_material = SubResource("ProceduralSkyMaterial_tvdja")
@@ -14,7 +39,11 @@ sky_material = SubResource("ProceduralSkyMaterial_tvdja")
 [sub_resource type="Environment" id="Environment_fjqtr"]
 background_mode = 2
 sky = SubResource("Sky_x0hsf")
-tonemap_mode = 2
+ambient_light_source = 3
+ambient_light_energy = 1.15
+reflected_light_source = 2
+tonemap_mode = 1
+ssao_enabled = true
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_fjd07"]
 top_radius = 0.005
@@ -28,11 +57,37 @@ bottom_radius = 0.005
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k6edk"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_snow_floor"]
+render_priority = 0
+shader = ExtResource("22_snow_shader")
+shader_parameter/snow_color = Color(0.97, 0.98, 1, 1)
+shader_parameter/snow_shade_color = Color(0.733333, 0.8, 0.905882, 1)
+shader_parameter/bump_strength = 0.07
+shader_parameter/ripple_scale = 0.45
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_snow_floor"]
+material = SubResource("ShaderMaterial_snow_floor")
+size = Vector2(100, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_snow_floor"]
+size = Vector3(100, 0.4, 100)
+
 [node name="Main" type="Node3D" unique_id=1621876565]
 script = ExtResource("1_37itx")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=744869973]
-transform = Transform3D(0.924573, 0.227053, -0.305961, 0, 0.803036, 0.595931, 0.381006, -0.550981, 0.742465, 0, 3.85782, 0)
+transform = Transform3D(0.866025, 0, 0.5, 0.383022, 0.642788, -0.663414, -0.321394, 0.766044, 0.55667, 0, 3.85782, 0)
+visible = false
+light_color = Color(0.62655103, 0.7603033, 0.98301333, 1)
+light_energy = 0.181
+shadow_enabled = true
+shadow_blur = 1.6
+directional_shadow_max_distance = 30.0
+
+[node name="SnowBounceLight" type="DirectionalLight3D" parent="." unique_id=1777449174]
+transform = Transform3D(-0.866025, 0, -0.5, -0.211309, 0.906308, 0.365998, 0.453154, 0.422618, -0.784886, 0, 4.5, 0)
+light_color = Color(0.815686, 0.890196, 1, 1)
+light_energy = 0.45
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=363309352]
 environment = SubResource("Environment_fjqtr")
@@ -41,15 +96,18 @@ environment = SubResource("Environment_fjqtr")
 
 [node name="LeftController" type="XRController3D" parent="XROrigin3D" unique_id=1354356167]
 tracker = &"left_hand"
+pose = &"grip"
 
 [node name="RightController" type="XRController3D" parent="XROrigin3D" unique_id=783473012]
 tracker = &"right_hand"
+pose = &"grip"
 
 [node name="LeftHandAimController" type="XRController3D" parent="XROrigin3D" unique_id=2093998992]
 tracker = &"/user/fbhandaim/left"
 
 [node name="RayCast3D" type="RayCast3D" parent="XROrigin3D/LeftHandAimController" unique_id=1341349204]
 target_position = Vector3(0, 0, -10)
+collision_mask = 5
 script = ExtResource("4_rjdwo")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/LeftHandAimController/RayCast3D" unique_id=1201871035]
@@ -62,6 +120,7 @@ tracker = &"/user/fbhandaim/right"
 
 [node name="RayCast3D" type="RayCast3D" parent="XROrigin3D/RightHandAimController" unique_id=449381146]
 target_position = Vector3(0, 0, -10)
+collision_mask = 5
 script = ExtResource("4_rjdwo")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="XROrigin3D/RightHandAimController/RayCast3D" unique_id=2089405430]
@@ -116,7 +175,117 @@ hand_tracker = &"/user/hand_tracker/right"
 
 [node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D" unique_id=763553444]
 
-[node name="World" type="Node" parent="." unique_id=1363497586]
+[node name="PlayerBody" parent="XROrigin3D" unique_id=462221468 instance=ExtResource("24_player_body")]
+collision_mask = 1007
+player_calibrate_height = false
+body_forward_mix = 0.0
+
+[node name="MovementWalkingStick" parent="XROrigin3D" unique_id=1925807793 instance=ExtResource("23_stick")]
+block_backward_strokes = false
+
+[node name="World" type="Node3D" parent="." unique_id=1363497586]
+
+[node name="SnowFloor" type="StaticBody3D" parent="World" unique_id=63858358]
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/SnowFloor" unique_id=1505951778]
+mesh = SubResource("PlaneMesh_snow_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/SnowFloor" unique_id=677653729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+shape = SubResource("BoxShape3D_snow_floor")
+
+[node name="Props" type="Node3D" parent="World" unique_id=563694485]
+
+[node name="SnowPatchA" parent="World/Props" unique_id=1513067558 instance=ExtResource("16_snow_patch")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 0, 0.005, -6)
+
+[node name="SnowPatchB" parent="World/Props" unique_id=1002823490 instance=ExtResource("16_snow_patch")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 3, 0.005, -9)
+
+[node name="SnowPileA" parent="World/Props" unique_id=1814638392 instance=ExtResource("17_snow_pile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -3.5)
+
+[node name="SnowPileB" parent="World/Props" unique_id=431411183 instance=ExtResource("17_snow_pile")]
+transform = Transform3D(0.766044, 0, -0.642788, 0, 1, 0, 0.642788, 0, 0.766044, 2.8, 0, -5.5)
+
+[node name="SnowPileC" parent="World/Props" unique_id=444509058 instance=ExtResource("17_snow_pile")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -6.5, 0, -2.5)
+
+[node name="TreeA" parent="World/Props" unique_id=611076301 instance=ExtResource("6_tree_a")]
+transform = Transform3D(0.906308, 0, -0.422618, 0, 1, 0, 0.422618, 0, 0.906308, -8, 0, -7)
+
+[node name="TreeB" parent="World/Props" unique_id=523540021 instance=ExtResource("7_tree_b")]
+transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, 7, 0, -9)
+
+[node name="TreeC" parent="World/Props" unique_id=1718523228 instance=ExtResource("8_tree_c")]
+transform = Transform3D(-0.34202, 0, -0.939693, 0, 1, 0, 0.939693, 0, -0.34202, -9, 0, 2)
+
+[node name="TreeA2" parent="World/Props" unique_id=78385681 instance=ExtResource("6_tree_a")]
+transform = Transform3D(0.258819, 0, 0.965926, 0, 1, 0, -0.965926, 0, 0.258819, 8, 0, 3)
+
+[node name="TreeB2" parent="World/Props" unique_id=1827470056 instance=ExtResource("7_tree_b")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, -5, 0, -13)
+
+[node name="TreeC2" parent="World/Props" unique_id=1331861816 instance=ExtResource("8_tree_c")]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, 5, 0, -14)
+
+[node name="RocksMedium" parent="World/Props" unique_id=2143132557 instance=ExtResource("9_rocks_m")]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, -6, 0, 1)
+
+[node name="RocksSmall" parent="World/Props" unique_id=1099230952 instance=ExtResource("10_rocks_s")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 6, 0, -2)
+
+[node name="RocksMedium2" parent="World/Props" unique_id=650403326 instance=ExtResource("9_rocks_m")]
+transform = Transform3D(-0.642788, 0, -0.766044, 0, 1, 0, 0.766044, 0, -0.642788, 3, 0, -11)
+
+[node name="SnowBunker" parent="World/Props" unique_id=946056150 instance=ExtResource("11_bunker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -11)
+
+[node name="Bench" parent="World/Props" unique_id=571711572 instance=ExtResource("12_bench")]
+transform = Transform3D(-0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, -0.984808, -3, 0, -2)
+
+[node name="Sled" parent="World/Props" unique_id=1333212225 instance=ExtResource("13_sled")]
+transform = Transform3D(0.819152, 0, -0.573576, 0, 1, 0, 0.573576, 0, 0.819152, 3.2, 0, -1.8)
+
+[node name="Reindeer" parent="World/Props" unique_id=664344264 instance=ExtResource("14_reindeer")]
+transform = Transform3D(0.173648, 0, -0.984808, 0, 1, 0, 0.984808, 0, 0.173648, -7, 0, -4)
+
+[node name="Lantern" parent="World/Props" unique_id=962370840 instance=ExtResource("15_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -8)
+
+[node name="LanternLight" type="OmniLight3D" parent="World/Props/Lantern" unique_id=1819784433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+light_color = Color(1, 0.733333, 0.44, 1)
+light_energy = 2.0
+omni_range = 7.0
+omni_attenuation = 1.2
+
+[node name="PresentCube" parent="World/Props" unique_id=403908898 instance=ExtResource("18_present_cube")]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 7.2, 0, -7.2)
+
+[node name="PresentRound" parent="World/Props" unique_id=954504886 instance=ExtResource("19_present_round")]
+transform = Transform3D(0.819152, 0, 0.573576, 0, 1, 0, -0.573576, 0, 0.819152, 6.6, 0, -7.6)
+
+[node name="Nutcracker" parent="World/Props" unique_id=69496204 instance=ExtResource("20_nutcracker")]
+transform = Transform3D(-0.47477055, 0, -0.8801099, 0, 1, 0, 0.8801099, 0, -0.47477055, 4.5, 0, -3)
+
+[node name="CandyCaneA" parent="World/Props" unique_id=1021078772 instance=ExtResource("21_cane_red")]
+transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, 2.2, 0, -4.2)
+
+[node name="CandyCaneB" parent="World/Props" unique_id=100789798 instance=ExtResource("21_cane_red")]
+transform = Transform3D(0.990268, 0, 0.139173, 0, 1, 0, -0.139173, 0, 0.990268, -2.5, 0, -4.6)
+
+[node name="Enemies" type="Node3D" parent="World" unique_id=968509962]
+
+[node name="SnowmanEnemy1" parent="World/Enemies" unique_id=1596063596 instance=ExtResource("5_enemy")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, -7)
+
+[node name="SnowmanEnemy2" parent="World/Enemies" unique_id=134138088 instance=ExtResource("5_enemy")]
+transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, 2.5, 0, -9)
+
+[node name="SnowmanEnemy3" parent="World/Enemies" unique_id=446325449 instance=ExtResource("5_enemy")]
+transform = Transform3D(-0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, -0.939693, -2.8, 0, -8.5)
 
 [connection signal="button_pressed" from="XROrigin3D/LeftController" to="." method="_on_left_controller_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/LeftController" to="." method="_on_left_controller_button_released"]

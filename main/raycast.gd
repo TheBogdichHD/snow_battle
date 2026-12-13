@@ -17,7 +17,10 @@ func _process(delta: float) -> void:
 		mesh_instance_3d.position.z = -5
 		mat.albedo_color = Color.RED
 	else:
-		var height = (get_collision_point() - global_position).length()
+		var to_hit := get_collision_point() - global_position
+		if not to_hit.is_finite():
+			return
+		var height := maxf(to_hit.length(), 0.01)
 		mesh_instance_3d.mesh.height = height
 		mesh_instance_3d.position.z = -(height / 2)
 		mat.albedo_color = Color.GREEN
