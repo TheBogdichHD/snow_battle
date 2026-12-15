@@ -307,7 +307,6 @@ script = ExtResource("29_player_health")
 stream = ExtResource("30_player_hit")
 
 [node name="MovementWalkingStick" parent="XROrigin3D" unique_id=1925807793 instance=ExtResource("23_stick")]
-stick_length = 1.0
 
 [node name="World" type="Node3D" parent="." unique_id=1363497586]
 
@@ -423,6 +422,7 @@ transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 6.
 script = ExtResource("33_hand_shooter")
 
 [connection signal="gesture_started" from="." to="HandShooter" method="_on_gesture_started"]
+[connection signal="gesture_started" from="." to="XROrigin3D/MovementWalkingStick" method="_on_gesture_started"]
 [connection signal="button_pressed" from="XROrigin3D/LeftController" to="." method="_on_left_controller_button_pressed"]
 [connection signal="button_released" from="XROrigin3D/LeftController" to="." method="_on_left_controller_button_released"]
 [connection signal="button_pressed" from="XROrigin3D/RightController" to="." method="_on_right_controller_button_pressed"]

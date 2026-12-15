@@ -1,0 +1,15 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" uid="uid://h8bt8mt4hxek" path="res://features/locomotion/foley_footstep_gravel_1.wav" id="1"]
+[ext_resource type="AudioStream" uid="uid://b0wvc6mqb3hvj" path="res://features/locomotion/foley_footstep_gravel_2.wav" id="2"]
+[ext_resource type="AudioStream" uid="uid://cplui1jj2as8n" path="res://features/locomotion/foley_footstep_gravel_3.wav" id="3"]
+[ext_resource type="AudioStream" uid="uid://nhgyka6mesr0" path="res://features/locomotion/foley_footstep_gravel_4.wav" id="4"]
+
+[resource]
+playback_mode = 1
+random_volume_offset_db = 1.5
+streams_count = 4
+stream_0/stream = ExtResource("1")
+stream_1/stream = ExtResource("2")
+stream_2/stream = ExtResource("3")
+stream_3/stream = ExtResource("4")
