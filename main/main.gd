@@ -7,7 +7,12 @@ signal gesture_started(hand: int, gesture: StringName)
 signal gesture_ended(hand: int, gesture: StringName)
 signal pinch_strength_changed(hand: int, finger: StringName, value: float)
 
-enum Hand { LEFT = 0, RIGHT = 1 }
+enum Hand {
+	LEFT = 0,
+	RIGHT = 1,
+}
+
+@export var show_hand_capsules: bool = false
 
 const CAPSULE_MATERIAL = preload("res://main/capsule_material.tres")
 const PINCH_FINGERS := {
@@ -27,16 +32,19 @@ var right_capsules_loaded := false
 
 func _ready() -> void:
 	super._ready()
-	if xr_interface and xr_interface.is_initialized():
+	if show_hand_capsules and xr_interface and xr_interface.is_initialized():
 		fb_capsule_ext = Engine.get_singleton("OpenXRFbHandTrackingCapsulesExtension")
 
-	# Without the capsules extension there is nothing to poll for.
-	if fb_capsule_ext == null:
+	if not show_hand_capsules or fb_capsule_ext == null:
 		left_capsules_loaded = true
 		right_capsules_loaded = true
 
-	left_hand_skeleton.openxr_fb_hand_tracking_mesh_ready.connect(_add_mesh_group.bind(left_hand_skeleton, "hand_mesh_left"))
-	right_hand_skeleton.openxr_fb_hand_tracking_mesh_ready.connect(_add_mesh_group.bind(right_hand_skeleton, "hand_mesh_right"))
+	left_hand_skeleton.openxr_fb_hand_tracking_mesh_ready.connect(
+		_add_mesh_group.bind(left_hand_skeleton, "hand_mesh_left")
+	)
+	right_hand_skeleton.openxr_fb_hand_tracking_mesh_ready.connect(
+		_add_mesh_group.bind(right_hand_skeleton, "hand_mesh_right")
+	)
 
 
 func _add_mesh_group(p_parent: Node3D, p_group: String) -> void:
@@ -46,6 +54,8 @@ func _add_mesh_group(p_parent: Node3D, p_group: String) -> void:
 
 
 func _process(_delta: float) -> void:
+	if not show_hand_capsules:
+		return
 	if not left_capsules_loaded:
 		var tracker: XRHandTracker = XRServer.get_tracker("/user/hand_tracker/left")
 		if tracker and tracker.has_tracking_data:
@@ -67,7 +77,9 @@ func hand_capsule_setup(hand_idx: int, hand_tracker: XRHandTracker) -> void:
 		var mesh_instance := MeshInstance3D.new()
 		mesh_instance.mesh = capsule_mesh
 		mesh_instance.set_surface_override_material(0, CAPSULE_MATERIAL)
-		mesh_instance.add_to_group("hand_capsule_left" if hand_idx == Hand.LEFT else "hand_capsule_right")
+		mesh_instance.add_to_group(
+			"hand_capsule_left" if hand_idx == Hand.LEFT else "hand_capsule_right"
+		)
 
 		var bone_attachment := BoneAttachment3D.new()
 		bone_attachment.bone_idx = fb_capsule_ext.get_hand_capsule_joint(hand_idx, capsule_idx)
@@ -75,8 +87,13 @@ func hand_capsule_setup(hand_idx: int, hand_tracker: XRHandTracker) -> void:
 		bone_attachment.add_child(mesh_instance)
 		skeletons[hand_idx].add_child(bone_attachment)
 
-		var capsule_transform: Transform3D = fb_capsule_ext.get_hand_capsule_transform(hand_idx, capsule_idx)
-		var bone_transform: Transform3D = hand_tracker.get_hand_joint_transform(fb_capsule_ext.get_hand_capsule_joint(hand_idx, capsule_idx))
+		var capsule_transform: Transform3D = fb_capsule_ext.get_hand_capsule_transform(
+			hand_idx,
+			capsule_idx,
+		)
+		var bone_transform: Transform3D = hand_tracker.get_hand_joint_transform(
+			fb_capsule_ext.get_hand_capsule_joint(hand_idx, capsule_idx)
+		)
 		mesh_instance.transform = bone_transform.inverse() * capsule_transform
 
 	if hand_idx == Hand.LEFT:

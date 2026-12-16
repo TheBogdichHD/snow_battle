@@ -26,6 +26,10 @@ extends XRToolsMovementProvider
 @export var push_threshold: float = 0.02
 @export var velocity_dampness: float = 100.0
 @export var velocity_factor: float = 1.0
+@export_range(0.0, 1.0, 0.01) var slipperiness: float = 0.92
+@export_range(0.0, 1.0, 0.01) var horizontal_push_threshold: float = 0.08
+@export_range(1.0, 20.0, 0.1) var max_speed: float = 12.0
+@export_range(0.5, 20.0, 0.1) var push_acceleration: float = 8.0
 @export var push_floor_factor: float = 1.1
 @export var floor_gravity: float = 2.0
 
@@ -230,11 +234,16 @@ func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bo
 	_global_velocity = _global_velocity.lerp(global, delta)
 
 	var push_horizontal := Vector3.ZERO
+	var has_push := false
 	if push_count > 0:
 		instant /= push_count
 
 		_pushing_velocity = _pushing_velocity.lerp(instant, minf(1.0, delta * velocity_dampness))
-		push_horizontal = _retarget(instant, head_forward)
+
+		var instant_speed := instant.length() / maxf(delta, 0.0001)
+		if instant_speed > horizontal_push_threshold:
+			has_push = true
+			push_horizontal = _retarget(instant, head_forward)
 
 	var jumped := _process_jump(delta, player_body, now) and player_body.on_ground
 	if jumped:
@@ -256,27 +265,43 @@ func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bo
 		_update_sticks()
 		return true
 
-	if push_count > 0 and player_body.on_ground:
-		var horizontal := push_horizontal / maxf(delta, 0.0001)
-		player_body.velocity.x = horizontal.x
-		player_body.velocity.z = horizontal.z
-		_prev_push_count = push_count
-		player_body.velocity = player_body.move_player(player_body.velocity)
-		_update_sticks()
-		return true
+	if player_body.on_ground:
+		var horizontal_velocity := Vector3(player_body.velocity.x, 0.0, player_body.velocity.z)
 
-	if _prev_push_count > 0:
-		var slide := _retarget(
-			(_pushing_velocity / maxf(delta, 0.0001)) * velocity_factor,
-			head_forward,
-		)
-		player_body.velocity.x = slide.x
-		player_body.velocity.z = slide.z
-		_pushing_velocity = Vector3.ZERO
-	elif push_count == 0:
+		if has_push:
+			var push_velocity := push_horizontal / maxf(delta, 0.0001)
+			var speed_before := horizontal_velocity.length()
+			var speed_limit := maxf(max_speed, 0.1)
+			if speed_before < speed_limit:
+				horizontal_velocity += push_velocity * (push_acceleration * delta)
+				var speed_after := horizontal_velocity.length()
+				if speed_after > speed_limit:
+					horizontal_velocity *= speed_limit / speed_after
+			_prev_push_count = push_count
+		else:
+			if _prev_push_count > 0 and not is_equal_approx(velocity_factor, 1.0):
+				horizontal_velocity *= velocity_factor
+			_prev_push_count = 0
+			if push_count == 0:
+				_pushing_velocity = Vector3.ZERO
+
+		if horizontal_velocity.length_squared() > 0.0001:
+			var normal_drag := XRToolsGroundPhysicsSettings.get_move_drag(
+				player_body.ground_physics,
+				player_body.default_physics,
+			)
+			var friction := lerpf(normal_drag, 0.05, slipperiness)
+			var decay := maxf(0.0, 1.0 - friction * delta)
+			horizontal_velocity *= decay
+			player_body.velocity.x = horizontal_velocity.x
+			player_body.velocity.z = horizontal_velocity.z
+			player_body.velocity = player_body.move_player(player_body.velocity)
+			_update_sticks()
+			return true
+	else:
+		_prev_push_count = 0
 		_pushing_velocity = Vector3.ZERO
 
-	_prev_push_count = push_count
 	_update_sticks()
 	return false
 
