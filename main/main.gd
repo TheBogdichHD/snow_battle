@@ -13,6 +13,8 @@ enum Hand {
 }
 
 @export var show_hand_capsules: bool = false
+@export_range(0.0, 1.0, 0.05) var trigger_press_threshold: float = 0.7
+@export_range(0.0, 1.0, 0.05) var trigger_release_threshold: float = 0.35
 
 const CAPSULE_MATERIAL = preload("res://main/capsule_material.tres")
 const PINCH_FINGERS := {
@@ -28,6 +30,7 @@ const PINCH_FINGERS := {
 var fb_capsule_ext
 var left_capsules_loaded := false
 var right_capsules_loaded := false
+var _trigger_down := [false, false]
 
 
 func _ready() -> void:
@@ -140,6 +143,25 @@ func _on_left_hand_aim_controller_input_float_changed(name: String, value: float
 
 func _on_right_hand_aim_controller_input_float_changed(name: String, value: float) -> void:
 	_on_pinch_strength_changed(Hand.RIGHT, StringName(name), value)
+
+
+func _on_left_controller_input_float_changed(name: String, value: float) -> void:
+	_on_controller_input_float_changed(Hand.LEFT, StringName(name), value)
+
+
+func _on_right_controller_input_float_changed(name: String, value: float) -> void:
+	_on_controller_input_float_changed(Hand.RIGHT, StringName(name), value)
+
+
+func _on_controller_input_float_changed(hand: int, input_name: StringName, value: float) -> void:
+	if input_name != &"trigger":
+		return
+	if not _trigger_down[hand] and value >= trigger_press_threshold:
+		_trigger_down[hand] = true
+		_on_gesture_pressed(hand, &"trigger")
+	elif _trigger_down[hand] and value <= trigger_release_threshold:
+		_trigger_down[hand] = false
+		_on_gesture_released(hand, &"trigger")
 
 
 func _on_pinch_strength_changed(hand: int, input_name: StringName, value: float) -> void:

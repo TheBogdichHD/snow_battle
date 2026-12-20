@@ -116,6 +116,40 @@ func _ready() -> void:
 			_stick_materials.append(stick.material_override as StandardMaterial3D)
 
 
+func set_movement_enabled(p_enabled: bool) -> void:
+	if enabled == p_enabled:
+		return
+	enabled = p_enabled
+	_reset_runtime_state()
+	if not enabled:
+		_hide_sticks()
+
+
+func _reset_runtime_state() -> void:
+	_stick_length = 0.0
+	_pushing_velocity = Vector3.ZERO
+	_global_velocity = Vector3.ZERO
+	_prev_push_count = 0
+	_floor_spring_height = floor_height
+	_floor_spring_velocity = 0.0
+	_jump_threshold = jump_velocity_threshold_max
+	_last_jump_time = -1000.0
+	_computed_jump_strength = 0.0
+	for i in _controllers.size():
+		_prev_point[i] = Vector3.ZERO
+		_point[i] = Vector3.ZERO
+		_frame_delta[i] = Vector3.ZERO
+		_state_velocity[i] = Vector3.ZERO
+		_confidence[i] = 0
+		_touch[i] = false
+		_was_touch[i] = false
+		_enabled_hands[i] = start_enabled
+		_was_active[i] = false
+		_has_tracked[i] = false
+		_rebase_pending[i] = false
+		_loss_time[i] = 0.0
+
+
 func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bool) -> bool:
 	if Engine.is_editor_hint() or disabled or not enabled:
 		_hide_sticks()
