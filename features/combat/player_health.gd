@@ -12,7 +12,9 @@ signal died
 @export var invulnerability: float = 0.6
 @export var flash_color: Color = Color(0.9, 0.05, 0.05, 1.0)
 @export var hit_volume_db: float = -3.0
+@export var respawn_on_death: bool = false
 @export var respawn_delay: float = 2.0
+@export var fall_death_height: float = -8.0
 
 var health: int
 
@@ -49,6 +51,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_invulnerable = maxf(0.0, _invulnerable - delta)
+	if not _dead and _xr_origin and _xr_origin.global_position.y < fall_death_height:
+		health = 0
+		health_changed.emit(health, max_health)
+		_die()
 
 
 func take_damage(amount: int = 1, _source: Node = null) -> void:
@@ -61,8 +67,15 @@ func take_damage(amount: int = 1, _source: Node = null) -> void:
 	_flash()
 	_play_hit()
 	if health == 0:
-		_dead = true
-		died.emit()
+		_die()
+
+
+func _die() -> void:
+	if _dead:
+		return
+	_dead = true
+	died.emit()
+	if respawn_on_death:
 		_death_and_respawn()
 
 

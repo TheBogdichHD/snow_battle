@@ -35,6 +35,11 @@ var _trigger_down := [false, false]
 
 func _ready() -> void:
 	super._ready()
+	var camera := get_node_or_null("XROrigin3D/XRCamera3D") as XRCamera3D
+	if camera:
+		camera.current = true
+		camera.process_mode = Node.PROCESS_MODE_ALWAYS
+		SceneTransition.sync_xr_camera(camera)
 	if show_hand_capsules and xr_interface and xr_interface.is_initialized():
 		fb_capsule_ext = Engine.get_singleton("OpenXRFbHandTrackingCapsulesExtension")
 

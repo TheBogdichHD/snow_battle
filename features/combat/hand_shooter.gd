@@ -9,12 +9,8 @@ const EXPLOSIVE_SCENE := preload("res://features/combat/explosive.tscn")
 @export var launch_speed: float = 14.0
 @export var upward_boost: float = 0.08
 @export var cooldown: float = 0.75
-@export var locomotion_mode_path: NodePath
 
-@onready var locomotion_mode: LocomotionModeController = get_node_or_null(
-	locomotion_mode_path
-) as LocomotionModeController
-
+var _active := true
 var _hand_aims := [null, null]
 var _controller_aims := [null, null]
 var _cooldowns := [0.0, 0.0]
@@ -34,12 +30,16 @@ func _process(delta: float) -> void:
 		_cooldowns[hand] = maxf(0.0, _cooldowns[hand] - delta)
 
 
+func set_active(active: bool) -> void:
+	_active = active
+
+
 func _on_gesture_started(hand: int, gesture: StringName) -> void:
+	if not _active:
+		return
 	if gesture == &"index_pinch":
 		_fire(hand, _hand_aims)
 	elif gesture == &"trigger":
-		if hand == 1 and locomotion_mode and locomotion_mode.is_teleport_mode():
-			return
 		_fire(hand, _controller_aims)
 
 
@@ -55,6 +55,7 @@ func _fire(hand: int, aims: Array) -> void:
 	direction = (direction + Vector3.UP * upward_boost).normalized()
 
 	var projectile := EXPLOSIVE_SCENE.instantiate() as RigidBody3D
+	projectile.add_to_group("gameplay_projectiles")
 	get_parent().add_child(projectile)
 	projectile.global_position = aim.global_position + direction * 0.15
 	projectile.linear_velocity = direction * launch_speed

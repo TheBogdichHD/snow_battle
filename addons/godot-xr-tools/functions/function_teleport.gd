@@ -25,6 +25,13 @@ const _DEFAULT_MATERIAL := preload("res://addons/godot-xr-tools/materials/capsul
 ## Action that triggers the teleport
 @export var teleport_button_action := "trigger_click"
 
+## Optional vector2 action (for example "primary") that also triggers the
+## teleport when tilted past [member teleport_axis_threshold]
+@export var teleport_axis_action := ""
+
+## Minimum tilt of [member teleport_axis_action] to trigger the teleport
+@export_range(0.0, 1.0, 0.05) var teleport_axis_threshold := 0.5
+
 ## Action that rotates the player's teleport location
 @export var rotation_action := "primary"
 
@@ -194,7 +201,7 @@ func _physics_process(delta: float) -> void:
 	if (
 			_controller
 			and _controller.get_is_active()
-			and _controller.is_button_pressed(teleport_button_action)
+			and _is_teleport_pressed()
 	):
 		if not is_teleporting:
 			is_teleporting = true
@@ -331,7 +338,8 @@ func _physics_process(delta: float) -> void:
 				color = cant_teleport_color
 
 			# check our axis to see if we need to rotate
-			teleport_rotation += (delta * _controller.get_vector2(rotation_action).x * -4.0)
+			if not rotation_action.is_empty():
+				teleport_rotation += (delta * _controller.get_vector2(rotation_action).x * -4.0)
 
 			# update target and colour
 			var target_basis := Basis()
@@ -373,6 +381,19 @@ func _physics_process(delta: float) -> void:
 		is_teleporting = false
 		_teleport.visible = false
 		_target.visible = false
+
+
+func _is_teleport_pressed() -> bool:
+	if (
+			not teleport_button_action.is_empty()
+			and _controller.is_button_pressed(teleport_button_action)
+	):
+		return true
+	if not teleport_axis_action.is_empty():
+		var axis := _controller.get_vector2(teleport_axis_action)
+		# Only pushing the stick forward opens the teleport arc.
+		return axis.y >= teleport_axis_threshold
+	return false
 
 
 # This method verifies the teleport has a valid configuration.

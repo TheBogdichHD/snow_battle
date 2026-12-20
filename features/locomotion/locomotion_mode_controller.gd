@@ -44,6 +44,9 @@ func _ready() -> void:
 	if input_mode:
 		input_mode.mode_changed.connect(_on_input_mode_changed)
 	GameSettings.controller_style_changed.connect(_on_controller_style_changed)
+	GameSettings.turn_mode_changed.connect(_on_turn_settings_changed)
+	GameSettings.snap_turn_angle_changed.connect(_on_turn_settings_changed)
+	_apply_turn_settings()
 	_apply_mode(true)
 
 
@@ -53,6 +56,21 @@ func _on_input_mode_changed(_new_mode: InputModeDetector.Mode) -> void:
 
 func _on_controller_style_changed(_style: StringName) -> void:
 	_apply_mode(false)
+
+
+func _on_turn_settings_changed(_value: Variant) -> void:
+	_apply_turn_settings()
+
+
+func _apply_turn_settings() -> void:
+	if turn_movement == null:
+		return
+	turn_movement.turn_mode = (
+		XRToolsMovementTurn.TurnMode.SNAP
+		if GameSettings.turn_mode == GameSettings.TURN_SNAP
+		else XRToolsMovementTurn.TurnMode.SMOOTH
+	)
+	turn_movement.step_turn_angle = GameSettings.snap_turn_angle
 
 
 func set_controls_enabled(enabled: bool) -> void:
@@ -99,6 +117,8 @@ func _apply_mode(force: bool) -> void:
 		MODE_TELEPORT:
 			if teleport:
 				teleport.enabled = true
+			if turn_movement:
+				turn_movement.enabled = true
 
 
 func _disable_all_providers() -> void:

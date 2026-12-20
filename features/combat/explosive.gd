@@ -19,8 +19,12 @@ func _ready() -> void:
 	var player := get_tree().get_first_node_in_group("player_body") as CollisionObject3D
 	if player:
 		add_collision_exception_with(player)
-	var timer := get_tree().create_timer(fuse_time)
-	timer.timeout.connect(_detonate)
+	var fuse_timer := Timer.new()
+	fuse_timer.one_shot = true
+	fuse_timer.wait_time = fuse_time
+	fuse_timer.timeout.connect(_detonate)
+	add_child(fuse_timer)
+	fuse_timer.start()
 
 
 func _on_body_entered(_body: Node) -> void:

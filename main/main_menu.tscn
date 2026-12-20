@@ -1,0 +1,241 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://main/main_menu.gd" id="1_menu"]
+[ext_resource type="Material" uid="uid://becyo36svkmbm" path="res://main/hand_material.tres" id="2_hand"]
+[ext_resource type="PackedScene" uid="uid://dcwibwtseri8h" path="res://addons/common/viewport_2d_in_3d/viewport_2d_in_3d.tscn" id="3_viewport"]
+[ext_resource type="PackedScene" path="res://main/ui/menu_panel.tscn" id="4_panel"]
+[ext_resource type="PackedScene" uid="uid://cqs8c3rq6cxvk" path="res://addons/common/viewport_2d_in_3d/function_pointer.tscn" id="5_pointer"]
+[ext_resource type="Shader" uid="uid://v6jd5x2d5np5" path="res://main/snow_floor.gdshader" id="6_snow_shader"]
+[ext_resource type="PackedScene" uid="uid://3ifjoqd44ki6" path="res://models/tree-snow-a.glb" id="7_tree_a"]
+[ext_resource type="PackedScene" uid="uid://ly3ald03c4qk" path="res://models/tree-snow-b.glb" id="8_tree_b"]
+[ext_resource type="PackedScene" uid="uid://cc2lmtmbprkx5" path="res://models/snow-pile.glb" id="9_snow_pile"]
+[ext_resource type="PackedScene" uid="uid://dtr7cex3oh8dp" path="res://models/present-a-cube.glb" id="10_present_cube"]
+[ext_resource type="PackedScene" uid="uid://qsl6kr7b5imb" path="res://models/present-b-round.glb" id="11_present_round"]
+[ext_resource type="PackedScene" uid="uid://bdqogheew2ftr" path="res://models/lantern.glb" id="12_lantern"]
+[ext_resource type="Script" path="res://features/input/input_mode_detector.gd" id="13_input_mode"]
+[ext_resource type="Script" path="res://main/xr_input_visuals.gd" id="15_xr_input_visuals"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_menu"]
+sky_top_color = Color(0.012, 0.03, 0.105, 1)
+sky_horizon_color = Color(0.105, 0.2, 0.4, 1)
+sky_curve = 0.12
+sky_energy_multiplier = 0.9
+ground_bottom_color = Color(0.035, 0.065, 0.15, 1)
+ground_horizon_color = Color(0.14, 0.25, 0.46, 1)
+ground_curve = 0.08
+
+[sub_resource type="Sky" id="Sky_menu"]
+sky_material = SubResource("ProceduralSkyMaterial_menu")
+
+[sub_resource type="Environment" id="Environment_menu"]
+background_mode = 2
+sky = SubResource("Sky_menu")
+ambient_light_source = 3
+ambient_light_color = Color(0.58, 0.73, 0.98, 1)
+ambient_light_energy = 0.9
+reflected_light_source = 2
+tonemap_mode = 1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_snow_menu"]
+shader = ExtResource("6_snow_shader")
+shader_parameter/snow_color = Color(0.86, 0.92, 1, 1)
+shader_parameter/snow_shade_color = Color(0.48, 0.62, 0.86, 1)
+shader_parameter/bump_strength = 0.07
+shader_parameter/ripple_scale = 0.45
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_snow_menu"]
+material = SubResource("ShaderMaterial_snow_menu")
+size = Vector2(80, 80)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pointer"]
+shading_mode = 0
+no_depth_test = true
+disable_receive_shadows = true
+albedo_color = Color(0.62, 0.92, 1, 0.95)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pointer_pressed"]
+shading_mode = 0
+no_depth_test = true
+disable_receive_shadows = true
+albedo_color = Color(1, 0.84, 0.5, 1)
+
+[node name="MainMenu" type="Node3D"]
+script = ExtResource("1_menu")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_menu")
+
+[node name="MoonLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.95, 0.55, 0)
+light_color = Color(0.68, 0.8, 1, 1)
+light_energy = 1.35
+shadow_enabled = true
+shadow_blur = 1.6
+directional_shadow_max_distance = 25.0
+
+[node name="SnowFloor" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_snow_menu")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="SnowPileA" parent="Props" instance=ExtResource("9_snow_pile")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 0, -2.35)
+
+[node name="SnowPileB" parent="Props" instance=ExtResource("9_snow_pile")]
+transform = Transform3D(0.766044, 0, -0.642788, 0, 1, 0, 0.642788, 0, 0.766044, 2.15, 0, -2.15)
+
+[node name="TreeA" parent="Props" instance=ExtResource("7_tree_a")]
+transform = Transform3D(0.906308, 0, -0.422618, 0, 1, 0, 0.422618, 0, 0.906308, -2.65, 0, -3.55)
+
+[node name="TreeB" parent="Props" instance=ExtResource("8_tree_b")]
+transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, 2.75, 0, -3.75)
+
+[node name="TreeC" parent="Props" instance=ExtResource("7_tree_a")]
+transform = Transform3D(0.258819, 0, 0.965926, 0, 1, 0, -0.965926, 0, 0.258819, -3.7, 0, -1.55)
+
+[node name="PresentCube" parent="Props" instance=ExtResource("10_present_cube")]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, -1.35, 0, -2.55)
+
+[node name="PresentRound" parent="Props" instance=ExtResource("11_present_round")]
+transform = Transform3D(0.819152, 0, 0.573576, 0, 1, 0, -0.573576, 0, 0.819152, 1.42, 0, -2.45)
+
+[node name="Lantern" parent="Props" instance=ExtResource("12_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.82, 0, -1.92)
+
+[node name="LanternLight" type="OmniLight3D" parent="Props/Lantern"]
+transform = Transform3D(1, 0.0, 0.0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+light_color = Color(1, 0.73, 0.44, 1)
+light_energy = 2.2
+omni_range = 6.5
+omni_attenuation = 1.2
+
+[node name="XROrigin3D" type="XROrigin3D" parent="."]
+current = true
+
+[node name="XRCamera3D" type="XRCamera3D" parent="XROrigin3D"]
+current = true
+
+[node name="LeftController" type="XRController3D" parent="XROrigin3D"]
+tracker = &"left_hand"
+pose = &"grip"
+show_when_tracked = true
+
+[node name="RenderModel" type="OpenXRFbRenderModel" parent="XROrigin3D/LeftController"]
+
+[node name="RightController" type="XRController3D" parent="XROrigin3D"]
+tracker = &"right_hand"
+pose = &"grip"
+show_when_tracked = true
+
+[node name="RenderModel" type="OpenXRFbRenderModel" parent="XROrigin3D/RightController"]
+render_model_type = 1
+
+[node name="LeftControllerAim" type="XRController3D" parent="XROrigin3D"]
+tracker = &"left_hand"
+pose = &"aim"
+
+[node name="LeftPointer" parent="XROrigin3D/LeftControllerAim" instance=ExtResource("5_pointer")]
+enabled = false
+select_action = "trigger_click"
+released_material = SubResource("StandardMaterial3D_pointer")
+pressed_material = SubResource("StandardMaterial3D_pointer_pressed")
+pointer_length = 4.0
+
+[node name="RightControllerAim" type="XRController3D" parent="XROrigin3D"]
+tracker = &"right_hand"
+pose = &"aim"
+
+[node name="RightPointer" parent="XROrigin3D/RightControllerAim" instance=ExtResource("5_pointer")]
+enabled = false
+select_action = "trigger_click"
+released_material = SubResource("StandardMaterial3D_pointer")
+pressed_material = SubResource("StandardMaterial3D_pointer_pressed")
+pointer_length = 4.0
+
+[node name="LeftHandAimController" type="XRController3D" parent="XROrigin3D" groups=["hand_aim_left"]]
+tracker = &"/user/fbhandaim/left"
+
+[node name="LeftHandPointer" parent="XROrigin3D/LeftHandAimController" instance=ExtResource("5_pointer")]
+enabled = false
+select_action = "index_pinch"
+released_material = SubResource("StandardMaterial3D_pointer")
+pressed_material = SubResource("StandardMaterial3D_pointer_pressed")
+pointer_length = 4.0
+
+[node name="RightHandAimController" type="XRController3D" parent="XROrigin3D" groups=["hand_aim_right"]]
+tracker = &"/user/fbhandaim/right"
+
+[node name="RightHandPointer" parent="XROrigin3D/RightHandAimController" instance=ExtResource("5_pointer")]
+enabled = false
+select_action = "index_pinch"
+released_material = SubResource("StandardMaterial3D_pointer")
+pressed_material = SubResource("StandardMaterial3D_pointer_pressed")
+pointer_length = 4.0
+
+[node name="LeftHandTracker" type="XRNode3D" parent="XROrigin3D"]
+tracker = &"/user/hand_tracker/left"
+show_when_tracked = true
+
+[node name="OpenXRFbHandTrackingMesh" type="OpenXRFbHandTrackingMesh" parent="XROrigin3D/LeftHandTracker"]
+material = ExtResource("2_hand")
+
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/LeftHandTracker/OpenXRFbHandTrackingMesh"]
+
+[node name="RightHandTracker" type="XRNode3D" parent="XROrigin3D"]
+tracker = &"/user/hand_tracker/right"
+show_when_tracked = true
+
+[node name="OpenXRFbHandTrackingMesh" type="OpenXRFbHandTrackingMesh" parent="XROrigin3D/RightHandTracker"]
+hand = 1
+material = ExtResource("2_hand")
+bones/0/name = "RightPalm"
+bones/1/name = "RightHand"
+bones/2/name = "RightThumbMetacarpal"
+bones/3/name = "RightThumbProximal"
+bones/4/name = "RightThumbDistal"
+bones/5/name = "RightThumbTip"
+bones/6/name = "RightIndexMetacarpal"
+bones/7/name = "RightIndexProximal"
+bones/8/name = "RightIndexIntermediate"
+bones/9/name = "RightIndexDistal"
+bones/10/name = "RightIndexTip"
+bones/11/name = "RightMiddleMetacarpal"
+bones/12/name = "RightMiddleProximal"
+bones/13/name = "RightMiddleIntermediate"
+bones/14/name = "RightMiddleDistal"
+bones/15/name = "RightMiddleTip"
+bones/16/name = "RightRingMetacarpal"
+bones/17/name = "RightRingProximal"
+bones/18/name = "RightRingIntermediate"
+bones/19/name = "RightRingDistal"
+bones/20/name = "RightRingTip"
+bones/21/name = "RightLittleMetacarpal"
+bones/22/name = "RightLittleProximal"
+bones/23/name = "RightLittleIntermediate"
+bones/24/name = "RightLittleDistal"
+bones/25/name = "RightLittleTip"
+
+[node name="XRHandModifier3D" type="XRHandModifier3D" parent="XROrigin3D/RightHandTracker/OpenXRFbHandTrackingMesh"]
+hand_tracker = &"/user/hand_tracker/right"
+
+[node name="InputModeDetector" type="Node" parent="XROrigin3D"]
+script = ExtResource("13_input_mode")
+left_controller_path = NodePath("../LeftController")
+right_controller_path = NodePath("../RightController")
+
+[node name="InputVisuals" type="Node" parent="XROrigin3D"]
+script = ExtResource("15_xr_input_visuals")
+input_mode_path = NodePath("../InputModeDetector")
+left_hand_tracker_path = NodePath("../LeftHandTracker")
+right_hand_tracker_path = NodePath("../RightHandTracker")
+left_controller_visual_path = NodePath("../LeftController/RenderModel")
+right_controller_visual_path = NodePath("../RightController/RenderModel")
+
+[node name="MenuViewport" parent="." instance=ExtResource("3_viewport")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.55)
+scene = ExtResource("4_panel")
+viewport_size = Vector2i(1000, 640)
+pixel_size = 0.001
+no_depth_test = true
+render_priority = 5
+enable_interactions = true
