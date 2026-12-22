@@ -1,6 +1,6 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene format=3 uid="uid://btq0kancj1tjs"]
 
-[ext_resource type="Script" path="res://main/ui/menu_panel.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://c3kmcylx0u08i" path="res://main/ui/menu_panel.gd" id="1_menu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.035, 0.07, 0.15, 0.96)
@@ -16,7 +16,6 @@ corner_radius_bottom_left = 36
 shadow_color = Color(0, 0, 0, 0.45)
 shadow_size = 14
 shadow_offset = Vector2(0, 6)
-anti_aliasing = true
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary"]
 bg_color = Color(0.15, 0.41, 0.67, 0.98)
@@ -32,7 +31,18 @@ corner_radius_bottom_left = 22
 shadow_color = Color(0, 0, 0, 0.25)
 shadow_size = 14
 shadow_offset = Vector2(0, 6)
-anti_aliasing = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary_pressed"]
+bg_color = Color(0.1, 0.31, 0.54, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.65, 0.92, 1, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary_hover"]
 bg_color = Color(0.22, 0.53, 0.81, 1)
@@ -48,20 +58,19 @@ corner_radius_bottom_left = 22
 shadow_color = Color(0, 0, 0, 0.25)
 shadow_size = 14
 shadow_offset = Vector2(0, 6)
-anti_aliasing = true
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary_pressed"]
-bg_color = Color(0.1, 0.31, 0.54, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
+bg_color = Color(0, 0, 0, 0)
+draw_center = false
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.65, 0.92, 1, 1)
+border_color = Color(0.82, 0.96, 1, 0.85)
 corner_radius_top_left = 22
 corner_radius_top_right = 22
 corner_radius_bottom_right = 22
 corner_radius_bottom_left = 22
-anti_aliasing = true
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary"]
 bg_color = Color(0.07, 0.13, 0.25, 0.94)
@@ -77,7 +86,18 @@ corner_radius_bottom_left = 22
 shadow_color = Color(0, 0, 0, 0.2)
 shadow_size = 14
 shadow_offset = Vector2(0, 6)
-anti_aliasing = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary_pressed"]
+bg_color = Color(0.14, 0.38, 0.63, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.72, 0.94, 1, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary_hover"]
 bg_color = Color(0.11, 0.21, 0.38, 1)
@@ -93,34 +113,6 @@ corner_radius_bottom_left = 22
 shadow_color = Color(0, 0, 0, 0.2)
 shadow_size = 14
 shadow_offset = Vector2(0, 6)
-anti_aliasing = true
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_secondary_pressed"]
-bg_color = Color(0.14, 0.38, 0.63, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.72, 0.94, 1, 1)
-corner_radius_top_left = 22
-corner_radius_top_right = 22
-corner_radius_bottom_right = 22
-corner_radius_bottom_left = 22
-anti_aliasing = true
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.82, 0.96, 1, 0.85)
-corner_radius_top_left = 22
-corner_radius_top_right = 22
-corner_radius_bottom_right = 22
-corner_radius_bottom_left = 22
-draw_center = false
-anti_aliasing = true
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_styles"]
 
@@ -128,7 +120,7 @@ anti_aliasing = true
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_snap_angle"]
 
-[node name="MenuPanel" type="Control"]
+[node name="MenuPanel" type="Control" unique_id=1476323266]
 custom_minimum_size = Vector2(1000, 640)
 layout_mode = 3
 anchors_preset = 0
@@ -136,7 +128,7 @@ offset_right = 1000.0
 offset_bottom = 640.0
 script = ExtResource("1_menu")
 
-[node name="Background" type="Panel" parent="."]
+[node name="Background" type="Panel" parent="." unique_id=1638540466]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -146,7 +138,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=453944340]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -158,141 +150,143 @@ theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 56
 theme_override_constants/margin_bottom = 26
 
-[node name="Layout" type="VBoxContainer" parent="Margin"]
+[node name="Layout" type="VBoxContainer" parent="Margin" unique_id=847226298]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="Margin/Layout"]
+[node name="Title" type="Label" parent="Margin/Layout" unique_id=1961966124]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.985, 1, 1)
 theme_override_font_sizes/font_size = 54
-text = "XR Hands"
+text = "Snow Battle"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Margin/Layout"]
+[node name="Subtitle" type="Label" parent="Margin/Layout" unique_id=1816589402]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.82, 0.96, 0.9)
 theme_override_font_sizes/font_size = 22
 text = "Снежная арена · Meta Quest 3"
 horizontal_alignment = 1
 
-[node name="MainPage" type="VBoxContainer" parent="Margin/Layout"]
+[node name="MainPage" type="VBoxContainer" parent="Margin/Layout" unique_id=1130413567]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 18
 
-[node name="TopSpacer" type="Control" parent="Margin/Layout/MainPage"]
+[node name="TopSpacer" type="Control" parent="Margin/Layout/MainPage" unique_id=643973827]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Buttons" type="VBoxContainer" parent="Margin/Layout/MainPage"]
+[node name="Buttons" type="VBoxContainer" parent="Margin/Layout/MainPage" unique_id=217801083]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="StartButton" type="Button" parent="Margin/Layout/MainPage/Buttons"]
+[node name="StartButton" type="Button" parent="Margin/Layout/MainPage/Buttons" unique_id=1825454613]
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.96, 0.99, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary_pressed")
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_primary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_primary_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_primary_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 text = "Начать игру"
 
-[node name="SettingsButton" type="Button" parent="Margin/Layout/MainPage/Buttons"]
+[node name="SettingsButton" type="Button" parent="Margin/Layout/MainPage/Buttons" unique_id=470989363]
 custom_minimum_size = Vector2(0, 78)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 text = "Настройки"
 
-[node name="QuitButton" type="Button" parent="Margin/Layout/MainPage/Buttons"]
+[node name="QuitButton" type="Button" parent="Margin/Layout/MainPage/Buttons" unique_id=134695479]
 custom_minimum_size = Vector2(0, 78)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 text = "Выход"
 
-[node name="BottomSpacer" type="Control" parent="Margin/Layout/MainPage"]
+[node name="BottomSpacer" type="Control" parent="Margin/Layout/MainPage" unique_id=1191057389]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="SettingsPage" type="VBoxContainer" parent="Margin/Layout"]
+[node name="SettingsPage" type="VBoxContainer" parent="Margin/Layout" unique_id=1772626172]
 visible = false
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="SettingsTitle" type="Label" parent="Margin/Layout/SettingsPage"]
+[node name="SettingsTitle" type="Label" parent="Margin/Layout/SettingsPage" unique_id=479651970]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.985, 1, 1)
 theme_override_font_sizes/font_size = 30
 text = "Перемещение контроллерами"
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="Margin/Layout/SettingsPage"]
+[node name="Hint" type="Label" parent="Margin/Layout/SettingsPage" unique_id=789247410]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.82, 0.96, 0.9)
 theme_override_font_sizes/font_size = 19
-text = "С руками всегда включаются лыжи.\nДля контроллеров выберите способ перемещения и поворота:"
+text = "С руками всегда включаются лыжи.
+Для контроллеров выберите способ перемещения и поворота:"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="DirectButton" type="Button" parent="Margin/Layout/SettingsPage"]
+[node name="DirectButton" type="Button" parent="Margin/Layout/SettingsPage" unique_id=1061563522]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_styles")
-theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
-theme_override_font_sizes/font_size = 24
 text = "Джойстик — плавное движение"
 
-[node name="TeleportButton" type="Button" parent="Margin/Layout/SettingsPage"]
+[node name="TeleportButton" type="Button" parent="Margin/Layout/SettingsPage" unique_id=263528798]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_styles")
-theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
-theme_override_font_sizes/font_size = 24
-text = "Телепорт — правый стик вперёд"
+text = "Телепорт — вперёд любым стиком"
 
-[node name="TurnRow" type="HBoxContainer" parent="Margin/Layout/SettingsPage"]
+[node name="TurnRow" type="HBoxContainer" parent="Margin/Layout/SettingsPage" unique_id=1695290899]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="TurnLabel" type="Label" parent="Margin/Layout/SettingsPage/TurnRow"]
+[node name="TurnLabel" type="Label" parent="Margin/Layout/SettingsPage/TurnRow" unique_id=116330417]
 custom_minimum_size = Vector2(175, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.82, 0.96, 0.9)
@@ -300,43 +294,43 @@ theme_override_font_sizes/font_size = 22
 text = "Поворот:"
 vertical_alignment = 1
 
-[node name="SnapButton" type="Button" parent="Margin/Layout/SettingsPage/TurnRow"]
+[node name="SnapButton" type="Button" parent="Margin/Layout/SettingsPage/TurnRow" unique_id=300492975]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_turn")
-theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
-theme_override_font_sizes/font_size = 22
 text = "Snap"
 
-[node name="SmoothButton" type="Button" parent="Margin/Layout/SettingsPage/TurnRow"]
+[node name="SmoothButton" type="Button" parent="Margin/Layout/SettingsPage/TurnRow" unique_id=1909201802]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_turn")
-theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
-theme_override_font_sizes/font_size = 22
 text = "Smooth"
 
-[node name="SnapAngleRow" type="HBoxContainer" parent="Margin/Layout/SettingsPage"]
+[node name="SnapAngleRow" type="HBoxContainer" parent="Margin/Layout/SettingsPage" unique_id=1585693277]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="AngleLabel" type="Label" parent="Margin/Layout/SettingsPage/SnapAngleRow"]
+[node name="AngleLabel" type="Label" parent="Margin/Layout/SettingsPage/SnapAngleRow" unique_id=886440440]
 custom_minimum_size = Vector2(175, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.82, 0.96, 0.9)
@@ -344,92 +338,93 @@ theme_override_font_sizes/font_size = 22
 text = "Угол snap:"
 vertical_alignment = 1
 
-[node name="Angle15Button" type="Button" parent="Margin/Layout/SettingsPage/SnapAngleRow"]
+[node name="Angle15Button" type="Button" parent="Margin/Layout/SettingsPage/SnapAngleRow" unique_id=517714617]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_snap_angle")
-theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
-theme_override_font_sizes/font_size = 22
 text = "15°"
 
-[node name="Angle30Button" type="Button" parent="Margin/Layout/SettingsPage/SnapAngleRow"]
+[node name="Angle30Button" type="Button" parent="Margin/Layout/SettingsPage/SnapAngleRow" unique_id=185371452]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_snap_angle")
-theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
-theme_override_font_sizes/font_size = 22
 text = "30°"
 
-[node name="Angle45Button" type="Button" parent="Margin/Layout/SettingsPage/SnapAngleRow"]
+[node name="Angle45Button" type="Button" parent="Margin/Layout/SettingsPage/SnapAngleRow" unique_id=915174630]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_snap_angle")
-theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
-theme_override_font_sizes/font_size = 22
 text = "45°"
 
-[node name="Angle60Button" type="Button" parent="Margin/Layout/SettingsPage/SnapAngleRow"]
+[node name="Angle60Button" type="Button" parent="Margin/Layout/SettingsPage/SnapAngleRow" unique_id=227942669]
 custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_snap_angle")
-theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
-theme_override_font_sizes/font_size = 22
 text = "60°"
 
-[node name="Spacer" type="Control" parent="Margin/Layout/SettingsPage"]
+[node name="Spacer" type="Control" parent="Margin/Layout/SettingsPage" unique_id=1616810364]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="BackButton" type="Button" parent="Margin/Layout/SettingsPage"]
+[node name="BackButton" type="Button" parent="Margin/Layout/SettingsPage" unique_id=523020619]
 custom_minimum_size = Vector2(0, 54)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
-theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
-theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_secondary")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_btn_secondary_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
+theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 text = "Назад"
 
-[node name="Footer" type="Label" parent="Margin/Layout"]
+[node name="Footer" type="Label" parent="Margin/Layout" unique_id=150605514]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.48, 0.62, 0.8, 0.75)
 theme_override_font_sizes/font_size = 18
-text = "Руки: щипок — бросок, тап большим пальцем — палки.  Контроллеры: стик — движение, курок — бросок, A — прыжок, B/Y — пауза."
+text = "Руки: щипок — бросок, тап большим пальцем — палки.  Контроллеры: стик — движение, курок — бросок, A — прыжок, меню слева — пауза."
 horizontal_alignment = 1
 autowrap_mode = 2

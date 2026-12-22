@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://vc4mgcqdgahg"]
+
+[ext_resource type="Script" uid="uid://dk7lg7sbanfy3" path="res://main/ui/threat_marker_layer.gd" id="1_markers"]
+
+[node name="ThreatMarkerLayer" type="Control" unique_id=1035742871]
+custom_minimum_size = Vector2(1600, 900)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1600.0
+offset_bottom = 900.0
+mouse_filter = 2
+script = ExtResource("1_markers")

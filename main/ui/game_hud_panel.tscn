@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://mbca5ooax77d"]
+
+[ext_resource type="Script" uid="uid://76t7fmynx0r3" path="res://main/ui/game_hud_panel.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://ih7rtdfkrb7h" path="res://features/ui/heart.png" id="2_heart"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud"]
+bg_color = Color(0.025, 0.05, 0.11, 0.76)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.56, 0.82, 1, 0.32)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 10
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="SystemFont" id="SystemFont_bold"]
+font_names = PackedStringArray("Noto Sans", "Roboto", "DejaVu Sans")
+font_weight = 700
+subpixel_positioning = 0
+
+[node name="GameHudPanel" type="Control" unique_id=1171467029]
+custom_minimum_size = Vector2(460, 116)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 460.0
+offset_bottom = 116.0
+mouse_filter = 2
+script = ExtResource("1_hud")
+
+[node name="Background" type="Panel" parent="." unique_id=1019163332]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hud")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1861899838]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Layout" type="HBoxContainer" parent="Margin" unique_id=898450898]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="HealthBox" type="VBoxContainer" parent="Margin/Layout" unique_id=406392994]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Caption" type="Label" parent="Margin/Layout/HealthBox" unique_id=1869431884]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.62, 0.76, 0.78)
+theme_override_fonts/font = SubResource("SystemFont_bold")
+theme_override_font_sizes/font_size = 12
+text = "ЗДОРОВЬЕ"
+horizontal_alignment = 1
+
+[node name="ValueRow" type="HBoxContainer" parent="Margin/Layout/HealthBox" unique_id=1347032324]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="HeartIcon" type="TextureRect" parent="Margin/Layout/HealthBox/ValueRow" unique_id=2051780222]
+modulate = Color(1, 0.55, 0.75, 1)
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthLabel" type="Label" parent="Margin/Layout/HealthBox/ValueRow" unique_id=2015150157]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.66, 0.8, 1)
+theme_override_fonts/font = SubResource("SystemFont_bold")
+theme_override_font_sizes/font_size = 26
+text = "5/5"
+vertical_alignment = 1
+
+[node name="Divider1" type="ColorRect" parent="Margin/Layout" unique_id=872685248]
+custom_minimum_size = Vector2(2, 68)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.62, 0.86, 1, 0.16)
+
+[node name="WaveBox" type="VBoxContainer" parent="Margin/Layout" unique_id=1523998385]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Caption" type="Label" parent="Margin/Layout/WaveBox" unique_id=440188262]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.66, 0.86, 1, 0.78)
+theme_override_fonts/font = SubResource("SystemFont_bold")
+theme_override_font_sizes/font_size = 12
+text = "ВОЛНА"
+horizontal_alignment = 1
+
+[node name="WaveLabel" type="Label" parent="Margin/Layout/WaveBox" unique_id=522103901]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.94, 1, 1)
+theme_override_fonts/font = SubResource("SystemFont_bold")
+theme_override_font_sizes/font_size = 26
+text = "0/3"
+horizontal_alignment = 1
+
+[node name="Divider2" type="ColorRect" parent="Margin/Layout" unique_id=1243604284]
+custom_minimum_size = Vector2(2, 68)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.62, 0.86, 1, 0.16)
+
+[node name="EnemiesBox" type="VBoxContainer" parent="Margin/Layout" unique_id=1613031718]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Caption" type="Label" parent="Margin/Layout/EnemiesBox" unique_id=962191907]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.56, 0.78)
+theme_override_fonts/font = SubResource("SystemFont_bold")
+theme_override_font_sizes/font_size = 12
+text = "ВРАГИ"
+horizontal_alignment = 1
+
+[node name="EnemiesLabel" type="Label" parent="Margin/Layout/EnemiesBox" unique_id=1538971173]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.66, 1)
+theme_override_fonts/font = SubResource("SystemFont_bold")
+theme_override_font_sizes/font_size = 26
+text = "0/0"
+horizontal_alignment = 1
