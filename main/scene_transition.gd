@@ -168,7 +168,9 @@ func sync_xr_camera(camera: XRCamera3D) -> void:
 	if viewport == null or not viewport.use_xr:
 		return
 	var xr := XRServer.primary_interface
-	if xr == null or not xr.is_initialized():
+	if xr == null or not xr.is_initialized() or not _xr_session_ready:
+		return
+	if xr is OpenXRInterface and (xr as OpenXRInterface).get_view_count() <= 0:
 		return
 	var viewport_size := viewport.get_visible_rect().size
 	var projections := XRServer.get_camera_projections(
@@ -180,6 +182,8 @@ func sync_xr_camera(camera: XRCamera3D) -> void:
 	if projections.is_empty():
 		return
 	var offsets := XRServer.get_camera_offsets(camera.tracker)
+	if offsets.size() != projections.size():
+		return
 	RenderingServer.camera_set_xr_projections(
 		camera.get_camera_rid(),
 		projections,

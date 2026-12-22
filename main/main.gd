@@ -31,10 +31,12 @@ var fb_capsule_ext
 var left_capsules_loaded := false
 var right_capsules_loaded := false
 var _trigger_down := [false, false]
+var _left_menu_gesture_active := false
 
 
 func _ready() -> void:
 	super._ready()
+	MusicManager.play_game()
 	var camera := get_node_or_null("XROrigin3D/XRCamera3D") as XRCamera3D
 	if camera:
 		camera.current = true
@@ -176,8 +178,16 @@ func _on_pinch_strength_changed(hand: int, input_name: StringName, value: float)
 
 
 func _on_gesture_pressed(hand: int, gesture: StringName) -> void:
+	if hand == Hand.LEFT:
+		if gesture == &"menu_gesture":
+			_left_menu_gesture_active = true
+		elif gesture == &"index_pinch" and _left_menu_gesture_active:
+			# Left open-palm pinch is the pause/menu action, not a shot.
+			return
 	gesture_started.emit(hand, gesture)
 
 
 func _on_gesture_released(hand: int, gesture: StringName) -> void:
+	if hand == Hand.LEFT and gesture == &"menu_gesture":
+		_left_menu_gesture_active = false
 	gesture_ended.emit(hand, gesture)

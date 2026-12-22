@@ -10,7 +10,10 @@ const EXPLOSIVE_SCENE := preload("res://features/combat/explosive.tscn")
 @export var upward_boost: float = 0.08
 @export var cooldown: float = 0.75
 
+const OVERLAY_REOPEN_SUPPRESS_MS := 300
+
 var _active := true
+var _suppress_until_ms := 0
 var _hand_aims := [null, null]
 var _controller_aims := [null, null]
 var _cooldowns := [0.0, 0.0]
@@ -31,6 +34,8 @@ func _process(delta: float) -> void:
 
 
 func set_active(active: bool) -> void:
+	if active and not _active:
+		_suppress_until_ms = Time.get_ticks_msec() + OVERLAY_REOPEN_SUPPRESS_MS
 	_active = active
 
 
@@ -44,6 +49,8 @@ func _on_gesture_started(hand: int, gesture: StringName) -> void:
 
 
 func _fire(hand: int, aims: Array) -> void:
+	if not _active or Time.get_ticks_msec() < _suppress_until_ms:
+		return
 	if hand < 0 or hand > 1 or _cooldowns[hand] > 0.0:
 		return
 	var aim := aims[hand] as XRController3D
