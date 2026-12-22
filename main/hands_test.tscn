@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dmokmgpfts2w7"]
 
-[ext_resource type="Script" path="res://main/hands_test.gd" id="1_jsj0i"]
+[ext_resource type="Script" uid="uid://b1nkq3yfm40ts" path="res://main/hands_test.gd" id="1_jsj0i"]
 [ext_resource type="Script" uid="uid://brtqnlvt0usuj" path="res://main/raycast.gd" id="2_o2dmw"]
 [ext_resource type="Material" uid="uid://becyo36svkmbm" path="res://main/hand_material.tres" id="3_5vqvv"]
 [ext_resource type="Shader" uid="uid://bg1r3fw2y1m3o" path="res://main/pinch_strength.gdshader" id="4_2ke23"]
