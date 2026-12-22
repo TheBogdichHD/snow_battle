@@ -6,9 +6,14 @@ extends Node3D
 
 const EXPLOSIVE_SCENE := preload("res://features/combat/explosive.tscn")
 
-@export var launch_speed: float = 14.0
+@export var launch_speed: float = 18.0
 @export var upward_boost: float = 0.08
-@export var cooldown: float = 0.75
+@export var cooldown: float = 0.4
+## Spawn distance in front of the aim pose so the projectile clears the hand
+## immediately, even while the player is moving fast.
+@export var spawn_forward_offset: float = 0.28
+## How much of the player's horizontal velocity the projectile inherits.
+@export_range(0.0, 1.0, 0.05) var inherit_player_velocity: float = 0.8
 
 const OVERLAY_REOPEN_SUPPRESS_MS := 300
 
@@ -61,11 +66,17 @@ func _fire(hand: int, aims: Array) -> void:
 	var direction := -aim.global_transform.basis.z.normalized()
 	direction = (direction + Vector3.UP * upward_boost).normalized()
 
+	var launch_velocity := direction * launch_speed
+	var player_body := get_tree().get_first_node_in_group("player_body") as XRToolsPlayerBody
+	if player_body != null and inherit_player_velocity > 0.0:
+		var player_horizontal := Vector3(player_body.velocity.x, 0.0, player_body.velocity.z)
+		launch_velocity += player_horizontal * inherit_player_velocity
+
 	var projectile := EXPLOSIVE_SCENE.instantiate() as RigidBody3D
 	projectile.add_to_group("gameplay_projectiles")
 	get_parent().add_child(projectile)
-	projectile.global_position = aim.global_position + direction * 0.15
-	projectile.linear_velocity = direction * launch_speed
+	projectile.global_position = aim.global_position + direction * spawn_forward_offset
+	projectile.linear_velocity = launch_velocity
 	if _launch_sound:
 		_launch_sound.global_position = aim.global_position
 		_launch_sound.play()

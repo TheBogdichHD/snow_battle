@@ -13,8 +13,8 @@ enum Hand {
 }
 
 @export var show_hand_capsules: bool = false
-@export_range(0.0, 1.0, 0.05) var trigger_press_threshold: float = 0.7
-@export_range(0.0, 1.0, 0.05) var trigger_release_threshold: float = 0.35
+@export_range(0.0, 1.0, 0.05) var trigger_press_threshold: float = 0.55
+@export_range(0.0, 1.0, 0.05) var trigger_release_threshold: float = 0.25
 
 const CAPSULE_MATERIAL = preload("res://main/capsule_material.tres")
 const PINCH_FINGERS := {
