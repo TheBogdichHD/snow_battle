@@ -39,7 +39,11 @@ func is_using_hands() -> bool:
 
 func _update_visuals() -> void:
 	var hands_active := is_using_hands()
-	var controllers_active := _input_mode != null and _input_mode.mode == InputModeDetector.Mode.CONTROLLERS
+	var controllers_active := (
+		_input_mode != null
+		and _input_mode.mode == InputModeDetector.Mode.CONTROLLERS
+		and not _input_mode.has_optical_hands()
+	)
 	for tracker in _hand_trackers:
 		if is_instance_valid(tracker):
 			tracker.visible = hands_active

@@ -50,23 +50,40 @@ func _process(delta: float) -> void:
 
 
 func _detect_mode() -> Mode:
-	if _hand_data_from_controllers():
-		return Mode.CONTROLLERS
-	# Optical hand data always wins. The hand interaction profile mirrors
-	# pinch/grip onto controller actions, so controller inputs must not be
-	# inspected while optical hands are active.
+	# Any optical hand tracking always beats controller-backed hand data.
 	if _optical_hands_tracked():
 		return Mode.HANDS
 	if mode == Mode.HANDS:
-		# Controller pose tracking can be emulated by the hand interaction
-		# profile. Without optical hand data, require controller input before
-		# switching from hand mode.
-		if _controllers_actively_used():
+		# Hard gate: leaving hand mode requires a physical-controller-only
+		# action (trigger or face/menu button). These actions are not mapped
+		# by the OpenXR hand interaction profile, so hand gestures/tracking
+		# loss cannot switch the mode or make controller models appear.
+		if _controllers_physically_used():
 			return Mode.CONTROLLERS
-		return Mode.NONE
+		return Mode.HANDS
+	if _hand_data_from_controllers():
+		return Mode.CONTROLLERS
 	if _controllers_actively_used() or _controllers_tracked():
 		return Mode.CONTROLLERS
 	return Mode.NONE
+
+
+func has_optical_hands() -> bool:
+	return _optical_hands_tracked()
+
+
+func _controllers_physically_used() -> bool:
+	for controller in [left_controller, right_controller]:
+		if controller == null or not controller.get_is_active():
+			continue
+		if not controller.get_has_tracking_data():
+			continue
+		if controller.get_float("trigger") > 0.6 or controller.is_button_pressed("trigger_click"):
+			return true
+		for action in ["ax_button", "by_button", "menu_button"]:
+			if controller.is_button_pressed(action):
+				return true
+	return false
 
 
 func _controllers_actively_used() -> bool:
