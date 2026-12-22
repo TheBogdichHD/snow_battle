@@ -216,13 +216,19 @@ func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bo
 			_confidence[i] = 0
 			_state_velocity[i] = Vector3.ZERO
 
-		var delta_vec := -(point - _prev_point[i])
+		var local_delta := -(point - _prev_point[i])
 		_prev_point[i] = point
 		_point[i] = point
 
 		if _confidence[i] < 5:
 			_confidence[i] += 1
-			delta_vec = Vector3.ZERO
+			local_delta = Vector3.ZERO
+
+		var origin_parent := controller.get_parent() as Node3D
+		var origin_basis := Basis.IDENTITY
+		if origin_parent != null:
+			origin_basis = origin_parent.global_transform.basis.orthonormalized()
+		var delta_vec := origin_basis * local_delta
 
 		var raw_vertical := delta_vec.y
 		var flat_delta := Vector3(delta_vec.x, 0.0, delta_vec.z)

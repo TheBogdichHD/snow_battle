@@ -36,13 +36,13 @@ mesh = SubResource("CylinderMesh_stick")
 
 [node name="Touch" type="AudioStreamPlayer3D" parent="StickAudio0"]
 stream = ExtResource("2_touch")
-volume_db = -12.0
+volume_db = -8.0
 unit_size = 2.0
 max_distance = 20.0
 
 [node name="Loop" type="AudioStreamPlayer3D" parent="StickAudio0"]
 stream = ExtResource("3_loop")
-volume_db = -30.0
+volume_db = -24.0
 unit_size = 2.0
 max_distance = 16.0
 
@@ -50,12 +50,12 @@ max_distance = 16.0
 
 [node name="Touch" type="AudioStreamPlayer3D" parent="StickAudio1"]
 stream = ExtResource("2_touch")
-volume_db = -12.0
+volume_db = -8.0
 unit_size = 2.0
 max_distance = 20.0
 
 [node name="Loop" type="AudioStreamPlayer3D" parent="StickAudio1"]
 stream = ExtResource("3_loop")
-volume_db = -30.0
+volume_db = -24.0
 unit_size = 2.0
 max_distance = 16.0

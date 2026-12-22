@@ -15,6 +15,7 @@ const MODE_TELEPORT := &"teleport"
 @export var direct_movement_path: NodePath
 @export var turn_movement_path: NodePath
 @export var teleport_path: NodePath
+@export var left_teleport_path: NodePath
 @export var player_body_path: NodePath
 @export var controls_enabled := true
 
@@ -32,6 +33,9 @@ const MODE_TELEPORT := &"teleport"
 ) as XRToolsMovementTurn
 @onready var teleport: XRToolsFunctionTeleport = get_node_or_null(
 	teleport_path
+) as XRToolsFunctionTeleport
+@onready var left_teleport: XRToolsFunctionTeleport = get_node_or_null(
+	left_teleport_path
 ) as XRToolsFunctionTeleport
 @onready var player_body: XRToolsPlayerBody = get_node_or_null(
 	player_body_path
@@ -115,8 +119,8 @@ func _apply_mode(force: bool) -> void:
 			if turn_movement:
 				turn_movement.enabled = true
 		MODE_TELEPORT:
-			if teleport:
-				teleport.enabled = true
+			for teleport_node in _teleport_nodes():
+				teleport_node.enabled = true
 			if turn_movement:
 				turn_movement.enabled = true
 
@@ -128,22 +132,31 @@ func _disable_all_providers() -> void:
 		direct_movement.enabled = false
 	if turn_movement:
 		turn_movement.enabled = false
-	if teleport:
-		teleport.enabled = false
+	for teleport_node in _teleport_nodes():
+		teleport_node.enabled = false
+	if not _teleport_nodes().is_empty():
 		_cancel_teleport()
 
 
+func _teleport_nodes() -> Array[XRToolsFunctionTeleport]:
+	var nodes: Array[XRToolsFunctionTeleport] = []
+	if teleport != null:
+		nodes.append(teleport)
+	if left_teleport != null and left_teleport != teleport:
+		nodes.append(left_teleport)
+	return nodes
+
+
 func _cancel_teleport() -> void:
-	if teleport == null:
-		return
 	# XRToolsFunctionTeleport disables its physics processing as soon as it
 	# is turned off, so an in-progress arc must be hidden explicitly.
-	teleport.is_teleporting = false
-	teleport.can_teleport = false
-	for node_name in [&"Teleport", &"Target"]:
-		var visual := teleport.get_node_or_null(NodePath(node_name)) as Node3D
-		if visual:
-			visual.visible = false
+	for teleport_node in _teleport_nodes():
+		teleport_node.is_teleporting = false
+		teleport_node.can_teleport = false
+		for node_name in [&"Teleport", &"Target"]:
+			var visual := teleport_node.get_node_or_null(NodePath(node_name)) as Node3D
+			if visual:
+				visual.visible = false
 
 
 func _stop_horizontal_motion() -> void:
