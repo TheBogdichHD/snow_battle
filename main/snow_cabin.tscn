@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://b7jyjxian1q5g"]
+
+[ext_resource type="PackedScene" uid="uid://cvwbdojsb8c0y" path="res://models/floor-wood.glb" id="1_floor"]
+[ext_resource type="PackedScene" uid="uid://2ssr0kr5mghn" path="res://models/cabin-window-a.glb" id="2_front_window"]
+[ext_resource type="PackedScene" uid="uid://yylqlvdwi5t" path="res://models/cabin-overhang-doorway.glb" id="3_doorway"]
+[ext_resource type="PackedScene" uid="uid://ckw4m1keanh1e" path="res://models/cabin-door-rotate.glb" id="4_door"]
+[ext_resource type="PackedScene" uid="uid://cyo0m4ocs0x1s" path="res://models/cabin-wall.glb" id="5_wall"]
+[ext_resource type="PackedScene" uid="uid://cg5fmkwtrdrf2" path="res://models/cabin-window-c.glb" id="6_side_window"]
+[ext_resource type="PackedScene" uid="uid://c0ti0wrqstcio" path="res://models/cabin-corner-logs.glb" id="7_corner"]
+[ext_resource type="PackedScene" uid="uid://dywt0t3w3kyh1" path="res://models/cabin-wall-roof-center.glb" id="8_gable"]
+[ext_resource type="PackedScene" uid="uid://it7xla7d1mu2" path="res://models/cabin-roof-snow.glb" id="9_roof"]
+[ext_resource type="PackedScene" uid="uid://ej1jo3hmvofx" path="res://models/cabin-roof-snow-chimney.glb" id="10_roof_chimney"]
+[ext_resource type="PackedScene" uid="uid://cp7obruo6vhl3" path="res://models/cabin-roof-top.glb" id="11_ridge"]
+[ext_resource type="PackedScene" uid="uid://dcf8ic36jmbto" path="res://models/wreath-decorated.glb" id="12_wreath"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_long"]
+size = Vector3(4.6105957, 2.6863403, 2.5443115)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iwq77"]
+size = Vector3(1, 1.4443359, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_c1t06"]
+size = Vector3(4.579, 2.121, 2.5)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_iwq77"]
+data = PackedVector3Array(0, 1.0605, 1.25, 2.2895, -1.0605, 1.25, -2.2895, -1.0605, 1.25, 0, 1.0605, -1.25, -2.2895, -1.0605, -1.25, 2.2895, -1.0605, -1.25, 0, 1.0605, 1.25, 0, 1.0605, -1.25, 2.2895, -1.0605, 1.25, 0, 1.0605, -1.25, 2.2895, -1.0605, -1.25, 2.2895, -1.0605, 1.25, 0, 1.0605, -1.25, 0, 1.0605, 1.25, -2.2895, -1.0605, -1.25, 0, 1.0605, 1.25, -2.2895, -1.0605, 1.25, -2.2895, -1.0605, -1.25, -2.2895, -1.0605, 1.25, 2.2895, -1.0605, 1.25, -2.2895, -1.0605, -1.25, 2.2895, -1.0605, 1.25, 2.2895, -1.0605, -1.25, -2.2895, -1.0605, -1.25)
+
+[node name="SnowCabin" type="Node3D" unique_id=971100844]
+
+[node name="Model" type="Node3D" parent="." unique_id=888077269]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, 0, 0, 0)
+
+[node name="FloorLeft" parent="Model" unique_id=1898280713 instance=ExtResource("1_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="FloorRight" parent="Model" unique_id=1758734590 instance=ExtResource("1_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="FrontWindow" parent="Model" unique_id=1485530891 instance=ExtResource("2_front_window")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="FrontDoorway" parent="Model" unique_id=1545476996 instance=ExtResource("3_doorway")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="FrontDoor" parent="Model" unique_id=2110727515 instance=ExtResource("4_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+
+[node name="BackWallLeft" parent="Model" unique_id=726586290 instance=ExtResource("5_wall")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.5, 0, 0)
+
+[node name="BackWallRight" parent="Model" unique_id=483984467 instance=ExtResource("5_wall")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.5, 0, 0)
+
+[node name="LeftWall" parent="Model" unique_id=1625608410 instance=ExtResource("5_wall")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.6030344, 0, 0)
+
+[node name="RightWindow" parent="Model" unique_id=397886358 instance=ExtResource("6_side_window")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.6079271, 0, 0)
+
+[node name="CornerFrontLeft" parent="Model" unique_id=2100324202 instance=ExtResource("7_corner")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5598412, 0, -0.013604165)
+
+[node name="CornerFrontRight" parent="Model" unique_id=804431964 instance=ExtResource("7_corner")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.5587962, 0, 0.01812021)
+
+[node name="CornerBackRight" parent="Model" unique_id=1801614747 instance=ExtResource("7_corner")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.57565206, -0.005800923, 0.030880906)
+
+[node name="CornerBackLeft" parent="Model" unique_id=1907049580 instance=ExtResource("7_corner")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.5673861, 0, -0.009861688)
+
+[node name="FrontGable" parent="Model" unique_id=1618809654 instance=ExtResource("8_gable")]
+transform = Transform3D(2, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="BackGable" parent="Model" unique_id=2140021797 instance=ExtResource("8_gable")]
+transform = Transform3D(-2, 0, 0, 0, 1, 0, 0, 0, -1, 0, 1, 0)
+
+[node name="RoofRightChimney" parent="Model" unique_id=211188872 instance=ExtResource("10_roof_chimney")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 1, 0)
+
+[node name="RoofLeft" parent="Model" unique_id=829785715 instance=ExtResource("9_roof")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.5, 1, 0)
+
+[node name="RoofRidge" parent="Model" unique_id=611020336 instance=ExtResource("11_ridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.28, 0)
+
+[node name="Wreath" parent="Model" unique_id=492851096 instance=ExtResource("12_wreath")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.62)
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=2136568518]
+collision_mask = 0
+
+[node name="FrontWall" type="CollisionShape3D" parent="Collision" unique_id=1850983942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013427734, 0.6049613, 0.062683105)
+shape = SubResource("BoxShape3D_long")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=1844227948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.246598, 3.3574135, 0)
+shape = SubResource("BoxShape3D_iwq77")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Collision" unique_id=368186551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.219, 0)
+visible = false
+mesh = SubResource("PrismMesh_c1t06")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Collision" unique_id=1665564937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9769857, 0)
+shape = SubResource("ConcavePolygonShape3D_iwq77")

@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://7whq421bntku" path="res://features/input/input_mode_detector.gd" id="35_input_mode"]
 [ext_resource type="PackedScene" uid="uid://bl2nuu3qhlb5k" path="res://addons/godot-xr-tools/functions/movement_direct.tscn" id="36_movement_direct"]
 [ext_resource type="PackedScene" uid="uid://b6bk2pj8vbj28" path="res://addons/godot-xr-tools/functions/movement_turn.tscn" id="37_movement_turn"]
+[ext_resource type="PackedScene" uid="uid://bw7t8b0rw1fg3" path="res://models/tree-decorated.glb" id="38_cgvj2"]
 [ext_resource type="PackedScene" uid="uid://fiul51tsyoop" path="res://addons/godot-xr-tools/functions/function_teleport.tscn" id="38_function_teleport"]
 [ext_resource type="AudioStream" uid="uid://kpvmxl0e4be" path="res://features/explosion/launch_explosive.wav" id="39_launch_explosive"]
 [ext_resource type="Script" uid="uid://bp0unrl6eghqa" path="res://main/xr_input_visuals.gd" id="40_xr_input_visuals"]
@@ -37,9 +38,10 @@
 [ext_resource type="PackedScene" uid="uid://cqs8c3rq6cxvk" path="res://addons/common/viewport_2d_in_3d/function_pointer.tscn" id="44_pointer"]
 [ext_resource type="Script" uid="uid://bvr2ke1a81job" path="res://features/game/game_flow.gd" id="45_game_flow"]
 [ext_resource type="PackedScene" uid="uid://c2q5phg8w08o" path="res://addons/godot-xr-tools/functions/movement_jump.tscn" id="46_movement_jump"]
-[ext_resource type="Resource" path="res://main/player_physics.tres" id="47_player_physics"]
+[ext_resource type="Resource" uid="uid://3ipbhly4v42e" path="res://main/player_physics.tres" id="47_player_physics"]
 [ext_resource type="PackedScene" path="res://main/ui/game_hud.tscn" id="48_game_hud"]
 [ext_resource type="PackedScene" uid="uid://vc4mgcqdgahg" path="res://main/ui/threat_marker_layer.tscn" id="49_threat_layer"]
+[ext_resource type="PackedScene" uid="uid://b7jyjxian1q5g" path="res://main/snow_cabin.tscn" id="50_snow_cabin"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tvdja"]
 sky_top_color = Color(0.360784, 0.541176, 0.776471, 1)
@@ -297,6 +299,7 @@ tracker = &"/user/hand_tracker/left"
 
 [node name="HealthUI" type="Node3D" parent="XROrigin3D/LeftHandTracker" unique_id=712005509]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.09, 0, 0)
+visible = false
 script = ExtResource("31_health_ui")
 
 [node name="Heart1" type="Sprite3D" parent="XROrigin3D/LeftHandTracker/HealthUI" unique_id=1918576596]
@@ -447,12 +450,16 @@ left_controller_visual_path = NodePath("../LeftController/RenderModel")
 right_controller_visual_path = NodePath("../RightController/RenderModel")
 
 [node name="GameHud" parent="XROrigin3D" unique_id=1248633504 instance=ExtResource("48_game_hud")]
+along_arm_offset = 0.0
+side_offset = 0.0
+surface_offset = 0.0
+manual_world_offset = Vector3(0, -0.144, 0)
 
 [node name="GameOverlay" parent="." unique_id=2078046289 instance=ExtResource("42_overlay_view")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -1.5)
 visible = false
 scene = ExtResource("43_overlay_panel")
-viewport_size = Vector2i(1200, 750)
+viewport_size = Vector2i(1200, 975)
 pixel_size = 0.001
 render_priority = 20
 no_depth_test = true
@@ -470,6 +477,18 @@ transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 
 
 [node name="SnowPatchB" parent="World/NavigationRegion3D/Props" unique_id=1002823490 instance=ExtResource("16_snow_patch")]
 transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 3, 0.005, -9)
+
+[node name="SnowPatchB2" parent="World/NavigationRegion3D/Props" unique_id=1018955133 instance=ExtResource("16_snow_patch")]
+transform = Transform3D(0.7603813, 0, -0.64947665, 0, 1, 0, 0.64947665, 0, 0.7603813, -13.030155, 0.005, -9)
+
+[node name="SnowPatchB3" parent="World/NavigationRegion3D/Props" unique_id=777070589 instance=ExtResource("16_snow_patch")]
+transform = Transform3D(0.7603813, 0, -0.64947665, 0, 1, 0, 0.64947665, 0, 0.7603813, -8.017572, 0.005, -16.860853)
+
+[node name="SnowPatchB4" parent="World/NavigationRegion3D/Props" unique_id=1662385472 instance=ExtResource("16_snow_patch")]
+transform = Transform3D(0.7603813, 0, -0.64947665, 0, 1, 0, 0.64947665, 0, 0.7603813, 5.2763586, 0.005, -16.860853)
+
+[node name="SnowPatchB5" parent="World/NavigationRegion3D/Props" unique_id=2018142150 instance=ExtResource("16_snow_patch")]
+transform = Transform3D(0.54561394, 0, 0.8380364, 0, 1, 0, -0.8380364, 0, 0.54561394, 12.553569, 0.0050009536, -2.641405)
 
 [node name="SnowPileA" parent="World/NavigationRegion3D/Props" unique_id=1814638392 instance=ExtResource("17_snow_pile")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -3.5)
@@ -513,6 +532,9 @@ transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 6,
 [node name="RocksMedium2" parent="World/NavigationRegion3D/Props" unique_id=650403326 instance=ExtResource("9_rocks_m")]
 transform = Transform3D(-0.642788, 0, -0.766044, 0, 1, 0, 0.766044, 0, -0.642788, 3, 0, -11)
 
+[node name="RocksMedium4" parent="World/NavigationRegion3D/Props" unique_id=257447473 instance=ExtResource("9_rocks_m")]
+transform = Transform3D(0.5593805, 0, -0.82891095, 0, 1, 0, 0.82891095, 0, 0.5593805, 15.806129, 9.536743e-07, 1.5273952)
+
 [node name="SnowBunker" parent="World/NavigationRegion3D/Props" unique_id=946056150 instance=ExtResource("11_bunker")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.274625, 0, -14.113985)
 
@@ -549,6 +571,15 @@ transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, 
 
 [node name="CandyCaneB" parent="World/NavigationRegion3D/Props" unique_id=100789798 instance=ExtResource("21_cane_red")]
 transform = Transform3D(0.990268, 0, 0.139173, 0, 1, 0, -0.139173, 0, 0.990268, -2.5, 0, -4.6)
+
+[node name="SnowCabin" parent="World/NavigationRegion3D/Props" unique_id=954413017 instance=ExtResource("50_snow_cabin")]
+transform = Transform3D(0.2665577, 0, 0.9638189, 0, 1, 0, -0.9638189, 0, 0.2665577, -24.671217, 0, -6.8078)
+
+[node name="tree-decorated2" parent="World/NavigationRegion3D/Props" unique_id=1283060397 instance=ExtResource("38_cgvj2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.00428, -1.937151e-07, -21.648232)
+
+[node name="tree-decorated3" parent="World/NavigationRegion3D/Props" unique_id=1858526389 instance=ExtResource("38_cgvj2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1311874, -1.1473894e-06, 20.397339)
 
 [node name="SnowFloor" type="StaticBody3D" parent="World/NavigationRegion3D" unique_id=63858358]
 collision_mask = 0
