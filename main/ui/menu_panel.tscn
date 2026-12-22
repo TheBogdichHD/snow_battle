@@ -183,7 +183,7 @@ layout_mode = 2
 theme_override_constants/separation = 18
 
 [node name="StartButton" type="Button" parent="Margin/Layout/MainPage/Buttons" unique_id=1825454613]
-custom_minimum_size = Vector2(0, 96)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.96, 0.99, 1, 1)
@@ -197,7 +197,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 text = "Начать игру"
 
 [node name="SettingsButton" type="Button" parent="Margin/Layout/MainPage/Buttons" unique_id=470989363]
-custom_minimum_size = Vector2(0, 78)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
@@ -211,7 +211,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 text = "Настройки"
 
 [node name="QuitButton" type="Button" parent="Margin/Layout/MainPage/Buttons" unique_id=134695479]
-custom_minimum_size = Vector2(0, 78)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.92, 0.97, 1, 0.96)
@@ -280,7 +280,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_btn_secondary_hover")
 theme_override_styles/focus = SubResource("StyleBoxFlat_focus")
 toggle_mode = true
 button_group = SubResource("ButtonGroup_styles")
-text = "Телепорт — вперёд любым стиком"
+text = "Телепорт — вперёд левым стиком"
 
 [node name="TurnRow" type="HBoxContainer" parent="Margin/Layout/SettingsPage" unique_id=1695290899]
 layout_mode = 2

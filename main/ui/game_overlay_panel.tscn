@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://cbeof2noq8rlc"]
 
 [ext_resource type="Script" uid="uid://onrjyx2xyemi" path="res://main/ui/game_overlay_panel.gd" id="1_overlay_panel"]
+[ext_resource type="Texture2D" uid="uid://dok1evsanvujc" path="res://features/ui/ui_buttons/quest_stick_l.svg" id="2_6nfnx"]
+[ext_resource type="Texture2D" uid="uid://b1moxe0m3t1oi" path="res://features/ui/ui_buttons/quest_stick_r_horizontal.svg" id="3_wjvrh"]
+[ext_resource type="Texture2D" uid="uid://bvutadgxko4r1" path="res://features/ui/ui_buttons/quest_stick_l_up.svg" id="4_qlurl"]
+[ext_resource type="Texture2D" uid="uid://un1m0cpxgppm" path="res://features/ui/ui_buttons/quest_trigger_left.svg" id="5_3c1gm"]
+[ext_resource type="Texture2D" uid="uid://byu0wo0kl0bpv" path="res://features/ui/ui_buttons/quest_trigger_right.svg" id="6_pktuh"]
+[ext_resource type="Texture2D" uid="uid://d0vilm4eq8h4x" path="res://features/ui/ui_buttons/quest_button_a.svg" id="7_gno6o"]
+[ext_resource type="Texture2D" uid="uid://csyfkhd47fu88" path="res://features/ui/ui_buttons/quest_button_menu.svg" id="8_hb6bw"]
+[ext_resource type="Texture2D" uid="uid://c1de704ngki3" path="res://features/ui/gestures/pinch.jpg" id="9_3c1gm"]
+[ext_resource type="Texture2D" uid="uid://d0gqveipw6jyu" path="res://features/ui/gestures/thumb_tap.jpg" id="10_pktuh"]
+[ext_resource type="Texture2D" uid="uid://cpg32qpvy2rgj" path="res://features/ui/gestures/menu.jpg" id="11_gno6o"]
+[ext_resource type="Texture2D" uid="uid://ih7rtdfkrb7h" path="res://features/ui/heart.png" id="12_heart"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.035, 0.075, 0.16, 0.96)
@@ -43,60 +54,69 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_cyan"]
-content_margin_left = 8.0
-content_margin_top = 3.0
-content_margin_right = 8.0
-content_margin_bottom = 3.0
-bg_color = Color(0.08, 0.24, 0.4, 0.96)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.55, 0.86, 1, 0.72)
-corner_radius_top_left = 9
-corner_radius_top_right = 9
-corner_radius_bottom_right = 9
-corner_radius_bottom_left = 9
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_amber"]
-content_margin_left = 8.0
-content_margin_top = 3.0
-content_margin_right = 8.0
-content_margin_bottom = 3.0
-bg_color = Color(0.42, 0.27, 0.09, 0.96)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.72, 0.36, 0.85)
-corner_radius_top_left = 9
-corner_radius_top_right = 9
-corner_radius_bottom_right = 9
-corner_radius_bottom_left = 9
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_badge_pink"]
-content_margin_left = 8.0
-content_margin_top = 3.0
-content_margin_right = 8.0
-content_margin_bottom = 3.0
-bg_color = Color(0.38, 0.12, 0.24, 0.96)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.55, 0.74, 0.85)
-corner_radius_top_left = 9
-corner_radius_top_right = 9
-corner_radius_bottom_right = 9
-corner_radius_bottom_left = 9
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dot"]
 bg_color = Color(0.62, 0.92, 1, 1)
 corner_radius_top_left = 5
 corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_victory_rank"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.07, 0.06, 0.025, 0.86)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.82, 0.35, 0.82)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0.95, 0.62, 0.18, 0.22)
+shadow_size = 16
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_victory_time"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.03, 0.065, 0.1, 0.86)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.45, 0.85, 1, 0.78)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0.25, 0.68, 0.95, 0.2)
+shadow_size = 16
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_victory_lives"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.085, 0.035, 0.07, 0.86)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.55, 0.75, 0.78)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+shadow_color = Color(0.95, 0.35, 0.58, 0.18)
+shadow_size = 16
+shadow_offset = Vector2(0, 4)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_primary"]
 bg_color = Color(0.18, 0.47, 0.72, 0.98)
@@ -194,7 +214,7 @@ shadow_offset = Vector2(0, 3)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1200.0
-offset_bottom = 750.0
+offset_bottom = 975.0
 script = ExtResource("1_overlay_panel")
 
 [node name="Background" type="Panel" parent="." unique_id=1520909271]
@@ -202,11 +222,12 @@ layout_mode = 0
 offset_left = 36.0
 offset_top = 26.0
 offset_right = 1164.0
-offset_bottom = 724.0
+offset_bottom = 951.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
 
 [node name="Badge" type="Label" parent="." unique_id=1627254550]
+visible = false
 layout_mode = 0
 offset_left = 150.0
 offset_top = 52.0
@@ -251,15 +272,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Instructions" type="Label" parent="." unique_id=480575051]
-visible = false
 layout_mode = 0
 offset_left = 100.0
-offset_top = 212.0
+offset_top = 200.0
 offset_right = 1100.0
-offset_bottom = 242.0
+offset_bottom = 231.0
 theme_override_colors/font_color = Color(0.84, 0.93, 1, 0.95)
 theme_override_font_sizes/font_size = 22
-text = "Цель: пережить 3 волны и победить всех врагов."
+text = "Цель: пережить 5 волн и победить всех врагов."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -276,7 +296,7 @@ layout_mode = 0
 offset_left = 96.0
 offset_top = 246.0
 offset_right = 596.0
-offset_bottom = 498.0
+offset_bottom = 611.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_intro_card")
 
@@ -302,144 +322,117 @@ theme_override_font_sizes/font_size = 20
 text = "КОНТРОЛЛЕРЫ"
 horizontal_alignment = 1
 
-[node name="Row1" type="HBoxContainer" parent="IntroControls/ControllerCard/Layout" unique_id=687954562]
+[node name="Row1" type="HBoxContainer" parent="IntroControls/ControllerCard/Layout" unique_id=2117131386]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Badge" type="PanelContainer" parent="IntroControls/ControllerCard/Layout/Row1" unique_id=1696531357]
-custom_minimum_size = Vector2(118, 34)
+[node name="TextureRect" type="TextureRect" parent="IntroControls/ControllerCard/Layout/Row1" unique_id=224108493]
+custom_maximum_size = Vector2(48, 48)
 layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge_cyan")
+texture = ExtResource("2_6nfnx")
 
-[node name="Label" type="Label" parent="IntroControls/ControllerCard/Layout/Row1/Badge" unique_id=2110244681]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.985, 1, 1)
-theme_override_fonts/font = SubResource("SystemFont_bold")
-theme_override_font_sizes/font_size = 15
-text = "ЛЕВЫЙ СТИК"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Text" type="Label" parent="IntroControls/ControllerCard/Layout/Row1" unique_id=771617844]
+[node name="Text" type="Label" parent="IntroControls/ControllerCard/Layout/Row1" unique_id=1906009814]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.86, 0.94, 1, 0.96)
 theme_override_font_sizes/font_size = 19
-text = "движение / вперёд — телепорт"
+text = "Ходить"
 vertical_alignment = 1
 
-[node name="Row2" type="HBoxContainer" parent="IntroControls/ControllerCard/Layout" unique_id=2119444075]
+[node name="Row2" type="HBoxContainer" parent="IntroControls/ControllerCard/Layout" unique_id=602297729]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Badge" type="PanelContainer" parent="IntroControls/ControllerCard/Layout/Row2" unique_id=436136356]
-custom_minimum_size = Vector2(122, 34)
+[node name="TextureRect" type="TextureRect" parent="IntroControls/ControllerCard/Layout/Row2" unique_id=387408771]
+custom_maximum_size = Vector2(48, 48)
 layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge_cyan")
+texture = ExtResource("3_wjvrh")
 
-[node name="Label" type="Label" parent="IntroControls/ControllerCard/Layout/Row2/Badge" unique_id=1759501753]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.985, 1, 1)
-theme_override_fonts/font = SubResource("SystemFont_bold")
-theme_override_font_sizes/font_size = 15
-text = "ПРАВЫЙ СТИК"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Text" type="Label" parent="IntroControls/ControllerCard/Layout/Row2" unique_id=893710338]
+[node name="Text" type="Label" parent="IntroControls/ControllerCard/Layout/Row2" unique_id=263940208]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.86, 0.94, 1, 0.96)
 theme_override_font_sizes/font_size = 19
-text = "поворот / вперёд — телепорт"
+text = "Повернуться"
 vertical_alignment = 1
 
-[node name="Row3" type="HBoxContainer" parent="IntroControls/ControllerCard/Layout" unique_id=1641460104]
+[node name="Row6" type="HBoxContainer" parent="IntroControls/ControllerCard/Layout" unique_id=1248812499]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Badge" type="PanelContainer" parent="IntroControls/ControllerCard/Layout/Row3" unique_id=2094210912]
-custom_minimum_size = Vector2(48, 34)
+[node name="TextureRect" type="TextureRect" parent="IntroControls/ControllerCard/Layout/Row6" unique_id=1229072216]
+custom_maximum_size = Vector2(48, 48)
 layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge_amber")
+texture = ExtResource("4_qlurl")
 
-[node name="Label" type="Label" parent="IntroControls/ControllerCard/Layout/Row3/Badge" unique_id=473838386]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.985, 1, 1)
-theme_override_fonts/font = SubResource("SystemFont_bold")
-theme_override_font_sizes/font_size = 15
-text = "A"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Text" type="Label" parent="IntroControls/ControllerCard/Layout/Row3" unique_id=1514346865]
+[node name="Text" type="Label" parent="IntroControls/ControllerCard/Layout/Row6" unique_id=284669455]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.86, 0.94, 1, 0.96)
 theme_override_font_sizes/font_size = 19
-text = "прыжок"
+text = "Телепортироваться"
 vertical_alignment = 1
 
-[node name="Row4" type="HBoxContainer" parent="IntroControls/ControllerCard/Layout" unique_id=775422998]
+[node name="Row3" type="HBoxContainer" parent="IntroControls/ControllerCard/Layout" unique_id=1671003280]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Badge" type="PanelContainer" parent="IntroControls/ControllerCard/Layout/Row4" unique_id=1231588321]
-custom_minimum_size = Vector2(78, 34)
+[node name="TextureRect2" type="TextureRect" parent="IntroControls/ControllerCard/Layout/Row3" unique_id=1432710278]
+custom_maximum_size = Vector2(48, 48)
 layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge_amber")
+texture = ExtResource("5_3c1gm")
 
-[node name="Label" type="Label" parent="IntroControls/ControllerCard/Layout/Row4/Badge" unique_id=418074798]
+[node name="TextureRect" type="TextureRect" parent="IntroControls/ControllerCard/Layout/Row3" unique_id=1379983193]
+custom_maximum_size = Vector2(48, 48)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.985, 1, 1)
-theme_override_fonts/font = SubResource("SystemFont_bold")
-theme_override_font_sizes/font_size = 15
-text = "КУРОК"
-horizontal_alignment = 1
-vertical_alignment = 1
+texture = ExtResource("6_pktuh")
 
-[node name="Text" type="Label" parent="IntroControls/ControllerCard/Layout/Row4" unique_id=1348551019]
+[node name="Text" type="Label" parent="IntroControls/ControllerCard/Layout/Row3" unique_id=1161948243]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.86, 0.94, 1, 0.96)
 theme_override_font_sizes/font_size = 19
-text = "бросок"
+text = "Стрелять"
 vertical_alignment = 1
 
-[node name="Row5" type="HBoxContainer" parent="IntroControls/ControllerCard/Layout" unique_id=2117131386]
+[node name="Row4" type="HBoxContainer" parent="IntroControls/ControllerCard/Layout" unique_id=875122442]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Badge" type="PanelContainer" parent="IntroControls/ControllerCard/Layout/Row5" unique_id=500429334]
-custom_minimum_size = Vector2(74, 34)
+[node name="TextureRect" type="TextureRect" parent="IntroControls/ControllerCard/Layout/Row4" unique_id=1186745466]
+custom_maximum_size = Vector2(48, 48)
 layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge_pink")
+texture = ExtResource("7_gno6o")
 
-[node name="Label" type="Label" parent="IntroControls/ControllerCard/Layout/Row5/Badge" unique_id=1467172587]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.985, 1, 1)
-theme_override_fonts/font = SubResource("SystemFont_bold")
-theme_override_font_sizes/font_size = 15
-text = "МЕНЮ"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Text" type="Label" parent="IntroControls/ControllerCard/Layout/Row5" unique_id=1906009814]
+[node name="Text" type="Label" parent="IntroControls/ControllerCard/Layout/Row4" unique_id=809430054]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.86, 0.94, 1, 0.96)
 theme_override_font_sizes/font_size = 19
-text = "пауза (слева)"
+text = "Прыгать"
+vertical_alignment = 1
+
+[node name="Row5" type="HBoxContainer" parent="IntroControls/ControllerCard/Layout" unique_id=285670992]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="TextureRect" type="TextureRect" parent="IntroControls/ControllerCard/Layout/Row5" unique_id=1286473628]
+custom_maximum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("8_hb6bw")
+
+[node name="Text" type="Label" parent="IntroControls/ControllerCard/Layout/Row5" unique_id=480109982]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 0.96)
+theme_override_font_sizes/font_size = 19
+text = "Меню паузы"
 vertical_alignment = 1
 
 [node name="HandsCard" type="Panel" parent="IntroControls" unique_id=2084035010]
@@ -447,7 +440,7 @@ layout_mode = 0
 offset_left = 620.0
 offset_top = 246.0
 offset_right = 1120.0
-offset_bottom = 498.0
+offset_bottom = 611.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_intro_card")
 
@@ -473,144 +466,215 @@ theme_override_font_sizes/font_size = 20
 text = "РУКИ"
 horizontal_alignment = 1
 
+[node name="Row3" type="HBoxContainer" parent="IntroControls/HandsCard/Layout" unique_id=1138734771]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="TextureRect" type="TextureRect" parent="IntroControls/HandsCard/Layout/Row3" unique_id=1365925661]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("9_3c1gm")
+
+[node name="Text" type="Label" parent="IntroControls/HandsCard/Layout/Row3" unique_id=1361207606]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 0.96)
+theme_override_font_sizes/font_size = 19
+text = "Стрелять"
+vertical_alignment = 1
+
 [node name="Row1" type="HBoxContainer" parent="IntroControls/HandsCard/Layout" unique_id=1444622551]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Badge" type="PanelContainer" parent="IntroControls/HandsCard/Layout/Row1" unique_id=535082387]
-custom_minimum_size = Vector2(86, 34)
+[node name="TextureRect" type="TextureRect" parent="IntroControls/HandsCard/Layout/Row1" unique_id=809427080]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge_amber")
-
-[node name="Label" type="Label" parent="IntroControls/HandsCard/Layout/Row1/Badge" unique_id=161148920]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.985, 1, 1)
-theme_override_fonts/font = SubResource("SystemFont_bold")
-theme_override_font_sizes/font_size = 15
-text = "ЩИПОК"
-horizontal_alignment = 1
-vertical_alignment = 1
+texture = ExtResource("10_pktuh")
 
 [node name="Text" type="Label" parent="IntroControls/HandsCard/Layout/Row1" unique_id=397933501]
 layout_mode = 2
-size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.86, 0.94, 1, 0.96)
 theme_override_font_sizes/font_size = 19
-text = "бросок"
+text = "Вкл/Выкл лыжи"
 vertical_alignment = 1
 
-[node name="Row2" type="HBoxContainer" parent="IntroControls/HandsCard/Layout" unique_id=2006684143]
+[node name="Row2" type="HBoxContainer" parent="IntroControls/HandsCard/Layout" unique_id=883874422]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Badge" type="PanelContainer" parent="IntroControls/HandsCard/Layout/Row2" unique_id=1322082923]
-custom_minimum_size = Vector2(142, 34)
+[node name="TextureRect" type="TextureRect" parent="IntroControls/HandsCard/Layout/Row2" unique_id=1835213606]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
 layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge_amber")
+texture = ExtResource("11_gno6o")
 
-[node name="Label" type="Label" parent="IntroControls/HandsCard/Layout/Row2/Badge" unique_id=1486547534]
+[node name="Text" type="Label" parent="IntroControls/HandsCard/Layout/Row2" unique_id=206350957]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.985, 1, 1)
-theme_override_fonts/font = SubResource("SystemFont_bold")
-theme_override_font_sizes/font_size = 15
-text = "ТАП БОЛЬШИМ"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Text" type="Label" parent="IntroControls/HandsCard/Layout/Row2" unique_id=1174321677]
-layout_mode = 2
-size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.86, 0.94, 1, 0.96)
 theme_override_font_sizes/font_size = 19
-text = "лыжи"
-vertical_alignment = 1
-
-[node name="Row3" type="HBoxContainer" parent="IntroControls/HandsCard/Layout" unique_id=304038577]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 10
-
-[node name="Badge" type="PanelContainer" parent="IntroControls/HandsCard/Layout/Row3" unique_id=836962864]
-custom_minimum_size = Vector2(178, 34)
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge_pink")
-
-[node name="Label" type="Label" parent="IntroControls/HandsCard/Layout/Row3/Badge" unique_id=480823419]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.985, 1, 1)
-theme_override_fonts/font = SubResource("SystemFont_bold")
-theme_override_font_sizes/font_size = 15
-text = "ЛАДОНЬ + ЩИПОК"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Text" type="Label" parent="IntroControls/HandsCard/Layout/Row3" unique_id=140373113]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.86, 0.94, 1, 0.96)
-theme_override_font_sizes/font_size = 19
-text = "пауза"
-vertical_alignment = 1
-
-[node name="Row4" type="HBoxContainer" parent="IntroControls/HandsCard/Layout" unique_id=392165175]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 10
-
-[node name="Badge" type="PanelContainer" parent="IntroControls/HandsCard/Layout/Row4" unique_id=1213680169]
-custom_minimum_size = Vector2(152, 34)
-layout_mode = 2
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_badge_cyan")
-
-[node name="Label" type="Label" parent="IntroControls/HandsCard/Layout/Row4/Badge" unique_id=1058008842]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.985, 1, 1)
-theme_override_fonts/font = SubResource("SystemFont_bold")
-theme_override_font_sizes/font_size = 15
-text = "2 ТОЛЧКА ВНИЗ"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Text" type="Label" parent="IntroControls/HandsCard/Layout/Row4" unique_id=23754251]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.86, 0.94, 1, 0.96)
-theme_override_font_sizes/font_size = 19
-text = "прыжок на лыжах"
+text = "Меню паузы (левая рука)"
 vertical_alignment = 1
 
 [node name="DividerLeft" type="ColorRect" parent="." unique_id=1952853208]
+visible = false
 layout_mode = 0
 offset_left = 300.0
-offset_top = 227.0
+offset_top = 200.0
 offset_right = 570.0
-offset_bottom = 229.0
+offset_bottom = 202.0
 mouse_filter = 2
 color = Color(0.62, 0.92, 1, 0.15)
 
 [node name="DividerRight" type="ColorRect" parent="." unique_id=995428488]
+visible = false
 layout_mode = 0
 offset_left = 630.0
-offset_top = 227.0
+offset_top = 200.0
 offset_right = 900.0
-offset_bottom = 229.0
+offset_bottom = 202.0
 mouse_filter = 2
 color = Color(0.62, 0.92, 1, 0.15)
 
 [node name="DividerDot" type="Panel" parent="." unique_id=165691096]
+visible = false
 layout_mode = 0
 offset_left = 595.0
-offset_top = 223.0
+offset_top = 200.0
 offset_right = 605.0
-offset_bottom = 233.0
+offset_bottom = 210.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_dot")
+
+[node name="VictoryStats" type="HBoxContainer" parent="." unique_id=1868202230]
+visible = false
+layout_mode = 0
+offset_left = 180.0
+offset_top = 218.0
+offset_right = 1020.0
+offset_bottom = 360.0
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="RankCard" type="PanelContainer" parent="VictoryStats" unique_id=1868202231]
+custom_minimum_size = Vector2(250, 142)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_victory_rank")
+
+[node name="Layout" type="VBoxContainer" parent="VictoryStats/RankCard" unique_id=1868202232]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="RankCaption" type="Label" parent="VictoryStats/RankCard/Layout" unique_id=1868202233]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.5, 0.86)
+theme_override_fonts/font = SubResource("SystemFont_bold")
+theme_override_font_sizes/font_size = 16
+text = "РАНГ"
+horizontal_alignment = 1
+
+[node name="RankLabel" type="Label" parent="VictoryStats/RankCard/Layout" unique_id=1868202234]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(1, 0.84, 0.5, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.45)
+theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.02, 0.9)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("SystemFont_title")
+theme_override_font_sizes/font_size = 92
+text = "S"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimeCard" type="PanelContainer" parent="VictoryStats" unique_id=1868202241]
+custom_minimum_size = Vector2(250, 142)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_victory_time")
+
+[node name="Layout" type="VBoxContainer" parent="VictoryStats/TimeCard" unique_id=1868202242]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TimeCaption" type="Label" parent="VictoryStats/TimeCard/Layout" unique_id=1868202243]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.88, 1, 0.86)
+theme_override_fonts/font = SubResource("SystemFont_bold")
+theme_override_font_sizes/font_size = 16
+text = "ВРЕМЯ"
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="VictoryStats/TimeCard/Layout" unique_id=1868202244]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.72, 0.95, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = SubResource("SystemFont_title")
+theme_override_font_sizes/font_size = 48
+text = "02:30"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LivesCard" type="PanelContainer" parent="VictoryStats" unique_id=1868202235]
+custom_minimum_size = Vector2(250, 142)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_victory_lives")
+
+[node name="Layout" type="VBoxContainer" parent="VictoryStats/LivesCard" unique_id=1868202236]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="LivesCaption" type="Label" parent="VictoryStats/LivesCard/Layout" unique_id=1868202237]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.62, 0.78, 0.86)
+theme_override_fonts/font = SubResource("SystemFont_bold")
+theme_override_font_sizes/font_size = 16
+text = "ЖИЗНИ"
+horizontal_alignment = 1
+
+[node name="ValueRow" type="HBoxContainer" parent="VictoryStats/LivesCard/Layout" unique_id=1868202238]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="HeartIcon" type="TextureRect" parent="VictoryStats/LivesCard/Layout/ValueRow" unique_id=1868202239]
+modulate = Color(1, 0.55, 0.75, 1)
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("12_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LivesLabel" type="Label" parent="VictoryStats/LivesCard/Layout/ValueRow" unique_id=1868202240]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.68, 0.82, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.4)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = SubResource("SystemFont_title")
+theme_override_font_sizes/font_size = 48
+text = "5 / 5"
+vertical_alignment = 1
 
 [node name="Buttons" type="VBoxContainer" parent="." unique_id=1868202229]
 layout_mode = 0
@@ -623,7 +687,7 @@ theme_override_constants/separation = 16
 
 [node name="StartButton" type="Button" parent="Buttons" unique_id=912308032]
 visible = false
-custom_minimum_size = Vector2(0, 88)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -642,7 +706,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Начать бой"
 
 [node name="ResumeButton" type="Button" parent="Buttons" unique_id=727667069]
-custom_minimum_size = Vector2(0, 88)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -661,7 +725,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Продолжить"
 
 [node name="RestartButton" type="Button" parent="Buttons" unique_id=417657120]
-custom_minimum_size = Vector2(0, 88)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -681,7 +745,7 @@ text = "Начать заново"
 
 [node name="RetryButton" type="Button" parent="Buttons" unique_id=1959110474]
 visible = false
-custom_minimum_size = Vector2(0, 88)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0
@@ -700,7 +764,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "Попробовать снова"
 
 [node name="MenuButton" type="Button" parent="Buttons" unique_id=1264613349]
-custom_minimum_size = Vector2(0, 88)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 0

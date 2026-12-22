@@ -25,8 +25,8 @@ signal enemies_remaining_changed(remaining: int)
 
 const GAME_SCENE := "res://main/main.tscn"
 const MENU_SCENE := "res://main/main_menu.tscn"
-const TOTAL_WAVES := 3
-const WAVE_COUNTS: Array[int] = [10, 15, 20]
+const TOTAL_WAVES := 5
+const WAVE_COUNTS: Array[int] = [10, 15, 20, 25, 30]
 const WAVE_TRANSITION_DELAY := 2.0
 const SPAWN_TELEGRAPH_TIME := 1.8
 const VICTORY_DELAY := 0.8
@@ -48,6 +48,7 @@ var _overlay_visible := false
 var _banner_serial := 0
 var _telegraph_token := 0
 var _aura_nodes: Array[Node3D] = []
+var _elapsed_time := 0.0
 var _rng := RandomNumberGenerator.new()
 
 @onready var _main: Node = get_parent()
@@ -107,8 +108,14 @@ func get_enemies_remaining() -> int:
 	return _enemies_remaining
 
 
-func _process(_delta: float) -> void:
+func get_elapsed_time() -> float:
+	return _elapsed_time
+
+
+func _process(delta: float) -> void:
 	_update_pointers()
+	if _state == State.PLAYING and not _victory_pending:
+		_elapsed_time += delta
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -142,6 +149,7 @@ func _is_pause_gesture(hand: int, gesture: StringName) -> bool:
 func _on_start_requested() -> void:
 	if _state != State.INTRO:
 		return
+	_elapsed_time = 0.0
 	_set_state(State.PLAYING)
 	_start_wave(0, SPAWN_TELEGRAPH_TIME)
 
@@ -231,7 +239,7 @@ func _start_wave(index: int, telegraph_time: float = SPAWN_TELEGRAPH_TIME) -> vo
 			_hud.set_wave(index + 1, TOTAL_WAVES, count)
 		if _hud.has_method("set_enemies_remaining"):
 			_hud.set_enemies_remaining(count)
-	_show_banner("Волна %d" % (index + 1))
+	_show_banner("Волна %d / %d" % [index + 1, TOTAL_WAVES])
 
 	_telegraph_token += 1
 	var token := _telegraph_token
@@ -272,7 +280,7 @@ func _spawn_wave_enemies(scenes: Array[PackedScene], spawn_points: Array[Vector3
 		if enemy == null:
 			continue
 		enemy.respawn_delay = 0.0
-		var spawn_pos := spawn_points[i % spawn_points.size()]
+		var spawn_pos := _spawn_position_for(spawn_points, i)
 		enemy.position = spawn_pos
 		enemy.rotation.y = atan2(spawn_pos.x, spawn_pos.z)
 		enemy.died.connect(_on_enemy_died)
@@ -289,10 +297,26 @@ func _show_spawn_auras(spawn_points: Array[Vector3], count: int) -> void:
 		if aura == null:
 			continue
 		parent.add_child(aura)
-		var point := spawn_points[i % spawn_points.size()]
+		var point := _spawn_position_for(spawn_points, i)
 		aura.global_position = Vector3(point.x, 0.0, point.z)
 		aura.rotation.y = float(i) * 0.73
 		_aura_nodes.append(aura)
+
+
+func _spawn_position_for(spawn_points: Array[Vector3], index: int) -> Vector3:
+	if spawn_points.is_empty():
+		return Vector3.ZERO
+	var base := spawn_points[index % spawn_points.size()]
+	var ring := index / spawn_points.size()
+	if ring <= 0:
+		return base
+	var radial := Vector3(base.x, 0.0, base.z)
+	if radial.length_squared() < 0.0001:
+		radial = Vector3.FORWARD
+	radial = radial.normalized()
+	var tangent := Vector3(-radial.z, 0.0, radial.x)
+	var side := 1.0 if index % 2 == 0 else -1.0
+	return base + radial * (1.5 * float(ring)) + tangent * (0.85 * side)
 
 
 func _clear_spawn_auras() -> void:
@@ -323,6 +347,16 @@ func _build_wave(wave_index: int) -> Array[PackedScene]:
 			_append_scenes(scenes, GINGERBREAD_SCENE, 6)
 			_append_scenes(scenes, NUTCRACKER_SCENE, 4)
 			_append_scenes(scenes, REINDEER_SCENE, 2)
+		3:
+			_append_scenes(scenes, SNOWMAN_SCENE, 10)
+			_append_scenes(scenes, GINGERBREAD_SCENE, 6)
+			_append_scenes(scenes, NUTCRACKER_SCENE, 6)
+			_append_scenes(scenes, REINDEER_SCENE, 3)
+		4:
+			_append_scenes(scenes, SNOWMAN_SCENE, 12)
+			_append_scenes(scenes, GINGERBREAD_SCENE, 8)
+			_append_scenes(scenes, NUTCRACKER_SCENE, 7)
+			_append_scenes(scenes, REINDEER_SCENE, 3)
 	return scenes
 
 
@@ -375,12 +409,21 @@ func _hide_banner() -> void:
 
 
 func _apply_gameplay_active(active: bool) -> void:
+	var intro := _state == State.INTRO
+	var can_shoot := active or intro
 	if _player_body:
 		_player_body.enabled = active
 	if _locomotion:
-		_locomotion.set_controls_enabled(active)
+		if intro:
+			# Allow inspecting/toggling the walking sticks in the intro while
+			# keeping all player movement locked until the round starts.
+			_locomotion.set_movement_locked(true)
+			_locomotion.set_controls_enabled(true)
+		else:
+			_locomotion.set_movement_locked(false)
+			_locomotion.set_controls_enabled(active)
 	if _hand_shooter and _hand_shooter.has_method("set_active"):
-		_hand_shooter.set_active(active)
+		_hand_shooter.set_active(can_shoot)
 	# Do not disable the Enemies subtree process_mode: CollisionObject3D
 	# removes its physics body from the space when disabled, which breaks
 	# move_and_slide() if an enemy triggered the state change mid-physics.
@@ -394,7 +437,7 @@ func _apply_gameplay_active(active: bool) -> void:
 	for projectile in get_tree().get_nodes_in_group("gameplay_projectiles"):
 		if is_instance_valid(projectile):
 			projectile.process_mode = (
-				Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+				Node.PROCESS_MODE_INHERIT if can_shoot else Node.PROCESS_MODE_DISABLED
 			)
 
 
@@ -414,7 +457,14 @@ func _apply_overlay_visibility(overlay_visible: bool) -> void:
 	if overlay_visible:
 		var overlay_panel: Control = _overlay_viewport.get_scene_root()
 		if overlay_panel and overlay_panel.has_method("set_mode"):
-			overlay_panel.set_mode(_overlay_mode())
+			var mode := _overlay_mode()
+			var is_victory := mode == &"victory"
+			overlay_panel.set_mode(
+				mode,
+				_elapsed_time if is_victory else -1.0,
+				_player_health.health if is_victory else -1,
+				_player_health.max_health if is_victory else -1,
+			)
 
 
 func _position_overlay() -> void:

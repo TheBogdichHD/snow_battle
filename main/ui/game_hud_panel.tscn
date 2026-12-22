@@ -125,7 +125,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.78, 0.94, 1, 1)
 theme_override_fonts/font = SubResource("SystemFont_bold")
 theme_override_font_sizes/font_size = 26
-text = "0/3"
+text = "0/5"
 horizontal_alignment = 1
 
 [node name="Divider2" type="ColorRect" parent="Margin/Layout" unique_id=1243604284]

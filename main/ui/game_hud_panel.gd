@@ -1,6 +1,6 @@
 extends Control
 
-## Wrist HUD panel: only real round metrics (health, wave, enemies left).
+## Wrist HUD panel: real round metrics (health, wave, enemies left).
 
 @onready var _health_label: Label = $Margin/Layout/HealthBox/ValueRow/HealthLabel
 @onready var _wave_label: Label = $Margin/Layout/WaveBox/WaveLabel

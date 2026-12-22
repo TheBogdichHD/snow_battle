@@ -1,7 +1,7 @@
 extends Node3D
 
-## Forearm HUD controller: mounts the panel on the outer/top side of the
-## left forearm, aligned with the hand/controller, and binds health, wave
+## Forearm HUD controller: places the panel on the outer/top side of the
+## left forearm while keeping it facing the player, and binds health, wave
 ## and remaining-enemy counters.
 
 const Viewport2Din3D = preload("res://addons/common/viewport_2d_in_3d/viewport_2d_in_3d.gd")
@@ -21,6 +21,14 @@ const Viewport2Din3D = preload("res://addons/common/viewport_2d_in_3d/viewport_2
 ## 0 = panel lies on top of the forearm, 1 = panel lies on the outer side.
 @export_range(0.0, 1.0, 0.01) var outer_side_tilt: float = 0.55
 
+@export_group("Fine Tuning")
+## Extra offset in world axes for both hands and controllers (X right, Y up, Z back).
+@export var manual_world_offset: Vector3 = Vector3.ZERO
+## Extra world-space offset while hand tracking is active.
+@export var hand_world_offset: Vector3 = Vector3.ZERO
+## Extra world-space offset while controllers are active.
+@export var controller_world_offset: Vector3 = Vector3.ZERO
+
 @onready var _viewport: Viewport2Din3D = $Viewport as Viewport2Din3D
 @onready var _input_mode: InputModeDetector = get_node_or_null(
 	input_mode_path
@@ -35,7 +43,7 @@ var _panel: Control
 var _health := 5
 var _max_health := 5
 var _wave := 0
-var _total_waves := 3
+var _total_waves := 5
 var _enemies_remaining := 0
 var _enemies_total := 0
 
@@ -118,29 +126,38 @@ func _update_visibility() -> void:
 		visible = false
 		return
 	visible = true
-	global_transform = forearm_mount_transform(source)
+	var is_hands := _input_mode != null and _input_mode.mode == InputModeDetector.Mode.HANDS
+	var position := forearm_mount_position(source) + manual_world_offset
+	if is_hands:
+		position += hand_world_offset
+	else:
+		position += controller_world_offset
+	global_transform = Transform3D(_facing_basis(position), position)
 
 
-## Builds the HUD transform in the corrected source pose. The panel normal
-## points up and slightly outward from the left forearm, while the panel's
-## vertical axis runs along the arm toward the fingers so the UI stays
-## aligned with the hand instead of billboarding to the camera.
-func forearm_mount_transform(source: Node3D) -> Transform3D:
+## Computes the HUD position from the corrected source pose: along the
+## forearm, shifted to the outer/top side and lifted off the arm surface.
+func forearm_mount_position(source: Node3D) -> Vector3:
 	var arm_basis := source.global_transform.basis.orthonormalized()
 	var arm_up := arm_basis.y
 	var arm_side := arm_basis.x
-	var toward_fingers := -arm_basis.z
 	var normal := (-arm_side * outer_side_tilt + arm_up).normalized()
 	if normal.length_squared() < 0.0001:
 		normal = arm_up
-	var x_axis := toward_fingers.cross(normal).normalized()
-	if x_axis.length_squared() < 0.0001:
-		x_axis = arm_side
-	var y_axis := normal.cross(x_axis).normalized()
-	var panel_basis := Basis(x_axis, y_axis, normal)
 	var mount_offset := (
 		arm_basis.z * along_arm_offset
 		+ arm_side * side_offset
 		+ normal * surface_offset
 	)
-	return Transform3D(panel_basis, source.global_position + mount_offset)
+	return source.global_position + mount_offset
+
+
+## Keeps the panel upright and facing the player, independent of arm rotation.
+func _facing_basis(panel_position: Vector3) -> Basis:
+	if _camera == null:
+		return Basis.IDENTITY
+	var forward := panel_position - _camera.global_position
+	forward.y = 0.0
+	if forward.length_squared() < 0.0001:
+		return Basis.IDENTITY
+	return Basis.looking_at(forward.normalized(), Vector3.UP)
