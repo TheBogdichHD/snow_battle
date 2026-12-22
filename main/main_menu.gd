@@ -21,6 +21,7 @@ var _busy := false
 
 func _ready() -> void:
 	super._ready()
+	MusicManager.play_menu()
 	var origin := get_node_or_null("XROrigin3D") as XROrigin3D
 	if origin:
 		origin.current = true

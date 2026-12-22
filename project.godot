@@ -21,6 +21,7 @@ XRToolsUserSettings="*res://addons/godot-xr-tools/user_settings/user_settings.gd
 XRToolsRumbleManager="*res://addons/godot-xr-tools/rumble/rumble_manager.gd"
 GameSettings="*res://main/game_settings.gd"
 SceneTransition="*res://main/scene_transition.gd"
+MusicManager="*res://main/music_manager.gd"
 
 [editor_plugins]
 
