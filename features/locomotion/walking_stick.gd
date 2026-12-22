@@ -61,6 +61,7 @@ var _confidence: Array[int] = []
 var _touch: Array[bool] = []
 var _was_touch: Array[bool] = []
 var _enabled_hands: Array[bool] = []
+var _movement_locked := false
 var _was_active: Array[bool] = []
 var _has_tracked: Array[bool] = []
 var _rebase_pending: Array[bool] = []
@@ -125,6 +126,26 @@ func set_movement_enabled(p_enabled: bool) -> void:
 		_hide_sticks()
 
 
+## Keeps the stick visuals and thumb-tap toggles working while preventing
+## any movement of the player body (used during the pre-round intro).
+func set_movement_locked(locked: bool) -> void:
+	if _movement_locked == locked:
+		return
+	_movement_locked = locked
+	if locked:
+		_pushing_velocity = Vector3.ZERO
+		_global_velocity = Vector3.ZERO
+		_prev_push_count = 0
+		for i in _controllers.size():
+			_touch[i] = false
+			_was_touch[i] = false
+			_confidence[i] = 0
+			_state_velocity[i] = Vector3.ZERO
+			_frame_delta[i] = Vector3.ZERO
+			_was_active[i] = false
+			_has_tracked[i] = false
+
+
 func _reset_runtime_state() -> void:
 	_stick_length = 0.0
 	_pushing_velocity = Vector3.ZERO
@@ -143,11 +164,33 @@ func _reset_runtime_state() -> void:
 		_confidence[i] = 0
 		_touch[i] = false
 		_was_touch[i] = false
-		_enabled_hands[i] = start_enabled
 		_was_active[i] = false
 		_has_tracked[i] = false
 		_rebase_pending[i] = false
 		_loss_time[i] = 0.0
+
+
+func _process(_delta: float) -> void:
+	if Engine.is_editor_hint() or not enabled or not _movement_locked:
+		return
+	if _stick_length <= 0.01:
+		var player_body := XRToolsPlayerBody.find_instance(self)
+		if player_body != null:
+			var head_height := player_body.camera_node.position.y
+			if head_height > 0.05:
+				_stick_length = maxf(0.05, head_height * stick_length_factor)
+	for i in _controllers.size():
+		_frame_delta[i] = Vector3.ZERO
+		_touch[i] = false
+		_was_touch[i] = false
+		_confidence[i] = 0
+		_state_velocity[i] = Vector3.ZERO
+		_was_active[i] = false
+		_has_tracked[i] = false
+	_prev_push_count = 0
+	_pushing_velocity = Vector3.ZERO
+	_global_velocity = Vector3.ZERO
+	_update_sticks()
 
 
 func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bool) -> bool:
@@ -164,6 +207,21 @@ func physics_movement(delta: float, player_body: XRToolsPlayerBody, disabled: bo
 		var head_height := player_body.camera_node.position.y
 		if head_height > 0.05:
 			_stick_length = maxf(0.05, head_height * stick_length_factor)
+
+	if _movement_locked:
+		for i in _controllers.size():
+			_frame_delta[i] = Vector3.ZERO
+			_touch[i] = false
+			_was_touch[i] = false
+			_confidence[i] = 0
+			_state_velocity[i] = Vector3.ZERO
+			_was_active[i] = false
+			_has_tracked[i] = false
+		_prev_push_count = 0
+		_pushing_velocity = Vector3.ZERO
+		_global_velocity = Vector3.ZERO
+		_update_sticks()
+		return false
 
 	var push_count := 0
 	var instant := Vector3.ZERO
@@ -478,6 +536,10 @@ func _is_hand_active(index: int) -> bool:
 
 
 func _hand_tracking_available(index: int) -> bool:
+	if _movement_locked:
+		_hand_has_tracking(index)
+		var tracker: XRHandTracker = _hand_trackers[index]
+		return tracker != null and tracker.has_tracking_data
 	var controller := _controllers[index]
 	if controller == null or not controller.get_is_active():
 		return false
@@ -550,7 +612,7 @@ func _update_sticks() -> void:
 			from + Vector3.DOWN * (length * 0.5 - handle * 0.5),
 		)
 		_stick_materials[i].albedo_color = (
-			Color(1, 1, 1, 1) if _touch[i] else Color(0.5, 0.5, 0.5, 1)
+			Color(1, 1, 1, 1) if (_touch[i] or _movement_locked) else Color(0.5, 0.5, 0.5, 1)
 		)
 		stick.visible = true
 		_update_stick_audio(i, true)

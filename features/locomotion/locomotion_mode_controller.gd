@@ -19,6 +19,8 @@ const MODE_TELEPORT := &"teleport"
 @export var player_body_path: NodePath
 @export var controls_enabled := true
 
+var movement_locked := false
+
 @onready var input_mode: InputModeDetector = get_node_or_null(
 	input_mode_path
 ) as InputModeDetector
@@ -82,12 +84,21 @@ func set_controls_enabled(enabled: bool) -> void:
 	_apply_mode(true)
 
 
+func set_movement_locked(locked: bool) -> void:
+	movement_locked = locked
+	_apply_mode(true)
+
+
 func is_teleport_mode() -> bool:
 	return active_mode == MODE_TELEPORT
 
 
 func _desired_mode() -> StringName:
 	if not controls_enabled or input_mode == null:
+		return MODE_NONE
+	if movement_locked:
+		if input_mode.mode == InputModeDetector.Mode.HANDS:
+			return MODE_HANDS
 		return MODE_NONE
 	match input_mode.mode:
 		InputModeDetector.Mode.HANDS:
@@ -113,6 +124,7 @@ func _apply_mode(force: bool) -> void:
 		MODE_HANDS:
 			if walking_stick:
 				walking_stick.set_movement_enabled(true)
+				walking_stick.set_movement_locked(movement_locked)
 		MODE_DIRECT:
 			if direct_movement:
 				direct_movement.enabled = true
@@ -127,6 +139,7 @@ func _apply_mode(force: bool) -> void:
 
 func _disable_all_providers() -> void:
 	if walking_stick:
+		walking_stick.set_movement_locked(false)
 		walking_stick.set_movement_enabled(false)
 	if direct_movement:
 		direct_movement.enabled = false
