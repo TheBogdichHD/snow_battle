@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://0qso7obpqdye"]
 
 [ext_resource type="Script" uid="uid://6cxup4g1hs88" path="res://features/enemies/nutcracker_projectile.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://features/enemies/nutcracker_impact.tscn" id="2_impact"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shot"]
 albedo_color = Color(1, 0.72, 0.25, 1)
@@ -17,8 +18,38 @@ height = 0.22
 radial_segments = 16
 rings = 8
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.58, 0.18, 0.22)
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_glow"]
+material = SubResource("StandardMaterial3D_glow")
+radius = 0.2
+height = 0.4
+radial_segments = 12
+rings = 6
+
+[sub_resource type="Gradient" id="Gradient_pro3q"]
+colors = PackedColorArray(1, 1, 1, 1, 0.30765834, 0.30765834, 0.3076583, 1)
+
 [node name="NutcrackerProjectile" type="Node3D" unique_id=186559040]
 script = ExtResource("1_script")
+impact_scene = ExtResource("2_impact")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=103361614]
 mesh = SubResource("SphereMesh_shot")
+
+[node name="Glow" type="MeshInstance3D" parent="." unique_id=458816604]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_glow")
+
+[node name="Trail3D" type="Trail3D" parent="." unique_id=547511635]
+custom_aabb = AABB(-0.3, -0.3, -0.3, 0.6, 0.6, 0.6)
+lifetime = 1.0
+color = Color(1, 0.54901963, 0.14117648, 0.61960787)
+color_gradient = SubResource("Gradient_pro3q")
+material_mode = 1
+pin_uv = true

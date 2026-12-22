@@ -7,6 +7,7 @@ extends Node3D
 @export var damage := 1
 @export var lifetime := 6.0
 @export_flags_3d_physics var collision_mask := 524289
+@export var impact_scene: PackedScene
 
 var _direction := Vector3.FORWARD
 var _age := 0.0
@@ -43,7 +44,21 @@ func _physics_process(delta: float) -> void:
 				var health := get_tree().get_first_node_in_group("player_health")
 				if health and health.has_method("take_damage"):
 					health.take_damage(damage, self)
+			_spawn_impact(hit.get("position", to))
 			queue_free()
 			return
 	global_position = to
 	rotate_object_local(Vector3.FORWARD, delta * 9.0)
+
+
+func _spawn_impact(position: Vector3) -> void:
+	if impact_scene == null or not is_inside_tree():
+		return
+	var parent := get_parent()
+	if parent == null:
+		return
+	var effect := impact_scene.instantiate() as Node3D
+	if effect == null:
+		return
+	parent.add_child(effect)
+	effect.global_position = position

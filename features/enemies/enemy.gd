@@ -36,7 +36,10 @@ signal attacked(enemy: Enemy)
 @export var shoot_interval: float = 2.6
 @export var projectile_speed: float = 7.5
 @export var projectile_damage: int = 1
-@export var projectile_spawn_height: float = 1.35
+@export var projectile_spawn_height: float = 0.78
+@export var projectile_spawn_forward: float = 0.4
+@export var shot_effect_scene: PackedScene
+@export var shot_effect_scale: float = 1.25
 
 @export_group("Death")
 @export var death_explosion_scene: PackedScene
@@ -59,6 +62,7 @@ var _stagger := 0.0
 var _knockback := Vector3.ZERO
 var _desired_velocity := Vector3.ZERO
 var _shoot_timer := 0.0
+var _shoot_recoil := 0.0
 var _gameplay_active := true
 var _dead := false
 var _tween: Tween
@@ -103,6 +107,7 @@ func _physics_process(delta: float) -> void:
 	_stagger = maxf(0.0, _stagger - delta)
 	_lunge_time = maxf(0.0, _lunge_time - delta)
 	_shoot_timer = maxf(0.0, _shoot_timer - delta)
+	_shoot_recoil = maxf(0.0, _shoot_recoil - delta * 7.0)
 	if _player == null:
 		_find_player()
 
@@ -170,7 +175,18 @@ func _physics_process(delta: float) -> void:
 func _shoot_at_player() -> void:
 	if _player == null or projectile_scene == null or not is_inside_tree():
 		return
-	var spawn_pos := global_position + Vector3.UP * projectile_spawn_height
+	var forward := -global_transform.basis.z
+	forward.y = 0.0
+	if forward.length_squared() < 0.0001:
+		forward = Vector3(_player.global_position.x - global_position.x, 0.0, _player.global_position.z - global_position.z)
+	if forward.length_squared() < 0.0001:
+		forward = Vector3.FORWARD
+	forward = forward.normalized()
+	var spawn_pos := (
+		global_position
+		+ Vector3.UP * projectile_spawn_height
+		+ forward * projectile_spawn_forward
+	)
 	var target_pos := _player.global_position + Vector3.UP * 1.0
 	var direction := target_pos - spawn_pos
 	if direction.length_squared() < 0.0001:
@@ -184,6 +200,22 @@ func _shoot_at_player() -> void:
 	projectile.global_position = spawn_pos
 	if projectile.has_method("launch"):
 		projectile.launch(direction, projectile_speed, projectile_damage)
+	_shoot_recoil = 1.0
+	_spawn_shot_effect(spawn_pos)
+
+
+func _spawn_shot_effect(spawn_pos: Vector3) -> void:
+	if shot_effect_scene == null or not is_inside_tree():
+		return
+	var parent := get_parent()
+	if parent == null:
+		return
+	var effect := shot_effect_scene.instantiate() as Node3D
+	if effect == null:
+		return
+	parent.add_child(effect)
+	effect.global_position = spawn_pos
+	effect.scale = Vector3.ONE * shot_effect_scale
 
 
 func _update_footsteps(delta: float) -> void:
@@ -271,7 +303,7 @@ func _animate(delta: float) -> void:
 		_model.rotation.z = lerpf(_model.rotation.z, 0.0, clampf(delta * 8.0, 0.0, 1.0))
 		_model.position.y = lerpf(_model.position.y, _base_model_transform.origin.y, clampf(delta * 8.0, 0.0, 1.0))
 
-	var lean := 0.0
+	var lean := -0.22 * _shoot_recoil
 	if _attack_timer > 0.0:
 		lean = -0.35 * (1.0 - _attack_timer / maxf(attack_windup, 0.001))
 	elif _lunge_time > 0.0:
@@ -367,6 +399,7 @@ func _respawn() -> void:
 	_dead = false
 	_attack_timer = 0.0
 	_lunge_time = 0.0
+	_shoot_recoil = 0.0
 	_stagger = 0.0
 	_knockback = Vector3.ZERO
 	velocity = Vector3.ZERO
