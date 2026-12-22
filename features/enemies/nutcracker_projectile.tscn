@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://0qso7obpqdye"]
+
+[ext_resource type="Script" uid="uid://6cxup4g1hs88" path="res://features/enemies/nutcracker_projectile.gd" id="1_script"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shot"]
+albedo_color = Color(1, 0.72, 0.25, 1)
+metallic = 0.2
+roughness = 0.35
+emission_enabled = true
+emission = Color(1, 0.42, 0.1, 1)
+emission_energy_multiplier = 2.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_shot"]
+material = SubResource("StandardMaterial3D_shot")
+radius = 0.11
+height = 0.22
+radial_segments = 16
+rings = 8
+
+[node name="NutcrackerProjectile" type="Node3D" unique_id=186559040]
+script = ExtResource("1_script")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=103361614]
+mesh = SubResource("SphereMesh_shot")

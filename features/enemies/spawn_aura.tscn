@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Shader" path="res://features/enemies/spawn_aura.gdshader" id="1_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aura"]
+render_priority = 2
+shader = ExtResource("1_shader")
+shader_parameter/aura_color = Color(1, 0.46, 0.2, 1)
+shader_parameter/pulse_speed = 4.5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_aura"]
+material = SubResource("ShaderMaterial_aura")
+size = Vector2(2.0, 2.0)
+
+[node name="SpawnAura" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_aura")

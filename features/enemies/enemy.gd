@@ -11,7 +11,7 @@ signal attacked(enemy: Enemy)
 
 @export var max_health: int = 3
 @export var move_speed: float = 1.1
-@export var aggro_range: float = 20.0
+@export var aggro_range: float = 100.0
 @export var attack_range: float = 1.5
 @export var attack_windup: float = 0.45
 @export var attack_cooldown: float = 1.2
@@ -27,6 +27,20 @@ signal attacked(enemy: Enemy)
 @export var model_yaw_offset: float = 180.0
 @export var step_distance: float = 0.65
 @export var footstep_volume_db: float = -5.0
+
+@export_group("Ranged")
+@export var ranged_attack_enabled := false
+@export var projectile_scene: PackedScene
+@export var preferred_range: float = 8.0
+@export var ranged_range: float = 26.0
+@export var shoot_interval: float = 2.6
+@export var projectile_speed: float = 7.5
+@export var projectile_damage: int = 1
+@export var projectile_spawn_height: float = 1.35
+
+@export_group("Death")
+@export var death_explosion_scene: PackedScene
+@export var death_explosion_height: float = 0.75
 
 var health: int
 
@@ -44,10 +58,24 @@ var _lunge_dir := Vector3.ZERO
 var _stagger := 0.0
 var _knockback := Vector3.ZERO
 var _desired_velocity := Vector3.ZERO
+var _shoot_timer := 0.0
+var _gameplay_active := true
 var _dead := false
 var _tween: Tween
 
 @onready var _footstep_player: AudioStreamPlayer3D = $Footsteps
+
+
+func is_alive() -> bool:
+	return not _dead
+
+
+func set_gameplay_active(active: bool) -> void:
+	_gameplay_active = active
+	if not active:
+		velocity = Vector3.ZERO
+		_desired_velocity = Vector3.ZERO
+	set_physics_process(active and not _dead)
 
 
 func _ready() -> void:
@@ -60,17 +88,21 @@ func _ready() -> void:
 		_base_model_transform = _model.transform
 		_apply_model_yaw()
 	_footstep_player.volume_db = footstep_volume_db
+	_shoot_timer = 0.8
 	_find_player()
 
 
 func _physics_process(delta: float) -> void:
-	if _dead:
+	if _dead or not _gameplay_active or not is_inside_tree():
+		return
+	if not PhysicsServer3D.body_get_space(get_rid()).is_valid():
 		return
 
 	_time += delta
 	_cooldown = maxf(0.0, _cooldown - delta)
 	_stagger = maxf(0.0, _stagger - delta)
 	_lunge_time = maxf(0.0, _lunge_time - delta)
+	_shoot_timer = maxf(0.0, _shoot_timer - delta)
 	if _player == null:
 		_find_player()
 
@@ -94,7 +126,20 @@ func _physics_process(delta: float) -> void:
 			_desired_velocity = _lunge_dir * attack_lunge
 		elif _stagger <= 0.0:
 			if distance > attack_range:
-				_desired_velocity = _nav_direction(to_player) * move_speed
+				if not (
+					ranged_attack_enabled
+					and projectile_scene != null
+					and distance <= preferred_range
+				):
+					_desired_velocity = _nav_direction(to_player) * move_speed
+				if (
+					ranged_attack_enabled
+					and projectile_scene != null
+					and distance <= ranged_range
+					and _shoot_timer <= 0.0
+				):
+					_shoot_timer = shoot_interval
+					_shoot_at_player()
 			elif _cooldown <= 0.0:
 				_attack_timer = attack_windup
 				_cooldown = attack_windup + attack_cooldown
@@ -113,9 +158,32 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y -= gravity * delta
 
+	if not _gameplay_active or not is_inside_tree():
+		return
+	if not PhysicsServer3D.body_get_space(get_rid()).is_valid():
+		return
 	move_and_slide()
 	_animate(delta)
 	_update_footsteps(delta)
+
+
+func _shoot_at_player() -> void:
+	if _player == null or projectile_scene == null or not is_inside_tree():
+		return
+	var spawn_pos := global_position + Vector3.UP * projectile_spawn_height
+	var target_pos := _player.global_position + Vector3.UP * 1.0
+	var direction := target_pos - spawn_pos
+	if direction.length_squared() < 0.0001:
+		return
+	direction = direction.normalized()
+	var projectile := projectile_scene.instantiate() as Node3D
+	if projectile == null:
+		return
+	projectile.add_to_group("enemy_projectiles")
+	get_parent().add_child(projectile)
+	projectile.global_position = spawn_pos
+	if projectile.has_method("launch"):
+		projectile.launch(direction, projectile_speed, projectile_damage)
 
 
 func _update_footsteps(delta: float) -> void:
@@ -253,7 +321,26 @@ func _disable_collision() -> void:
 			child.set_deferred("disabled", true)
 
 
+func _spawn_death_explosion() -> void:
+	if death_explosion_scene == null or not is_inside_tree():
+		return
+	var parent := get_parent()
+	if parent == null:
+		return
+	var explosion := death_explosion_scene.instantiate() as Node3D
+	if explosion == null:
+		return
+	var target_pos := global_position + Vector3.UP * death_explosion_height
+	var parent_3d := parent as Node3D
+	if parent_3d:
+		explosion.position = parent_3d.to_local(target_pos)
+	else:
+		explosion.position = target_pos
+	parent.add_child(explosion)
+
+
 func _death_sequence() -> void:
+	_spawn_death_explosion()
 	if _model:
 		if _tween and _tween.is_valid():
 			_tween.kill()

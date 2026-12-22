@@ -1,34 +1,30 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://30sa6hosxhns"]
 
-[ext_resource type="PackedScene" path="res://models/reindeer.glb" id="1_model"]
-[ext_resource type="Script" path="res://features/enemies/enemy.gd" id="2_script"]
-[ext_resource type="AudioStream" path="res://features/enemies/sounds/enemy_footsteps.tres" id="3_footsteps"]
+[ext_resource type="PackedScene" uid="uid://cp58e6tgyj0gk" path="res://models/reindeer.glb" id="1_model"]
+[ext_resource type="Script" uid="uid://b3io5qh7heqnd" path="res://features/enemies/enemy.gd" id="2_script"]
+[ext_resource type="AudioStream" uid="uid://cnb5w1am6qrpq" path="res://features/enemies/sounds/enemy_footsteps.tres" id="3_footsteps"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.55
 height = 1.5
 
-[node name="ReindeerEnemy" type="CharacterBody3D" groups=["enemies"]]
+[node name="ReindeerEnemy" type="CharacterBody3D" unique_id=1027885096 groups=["enemies"]]
 collision_layer = 4
-collision_mask = 1
 script = ExtResource("2_script")
 max_health = 5
-move_speed = 0.9
+move_speed = 3.0
 attack_range = 1.8
 
-[node name="Model" parent="." instance=ExtResource("1_model")]
+[node name="Model" parent="." unique_id=1189100236 instance=ExtResource("1_model")]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1664197849]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 shape = SubResource("CapsuleShape3D_body")
 
-[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
-radius = 0.55
-height = 1.7
-path_desired_distance = 0.4
-target_desired_distance = 1.0
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1406711487]
+avoidance_enabled = true
 
-[node name="Footsteps" type="AudioStreamPlayer3D" parent="."]
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="." unique_id=1701080483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 stream = ExtResource("3_footsteps")
 volume_db = -5.0

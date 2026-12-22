@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://n3do6vg18fv0" path="res://models/nutcracker.glb" id="1_model"]
 [ext_resource type="Script" uid="uid://b3io5qh7heqnd" path="res://features/enemies/enemy.gd" id="2_script"]
 [ext_resource type="AudioStream" uid="uid://cnb5w1am6qrpq" path="res://features/enemies/sounds/enemy_footsteps.tres" id="3_footsteps"]
+[ext_resource type="PackedScene" uid="uid://0qso7obpqdye" path="res://features/enemies/nutcracker_projectile.tscn" id="4_projectile"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.35
@@ -13,6 +14,9 @@ collision_layer = 4
 script = ExtResource("2_script")
 max_health = 4
 move_speed = 1.35
+ranged_attack_enabled = true
+projectile_scene = ExtResource("4_projectile")
+projectile_speed = 9.0
 
 [node name="Model" parent="." unique_id=78757234 instance=ExtResource("1_model")]
 
@@ -21,9 +25,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 shape = SubResource("CapsuleShape3D_body")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1718649948]
-path_desired_distance = 0.4
-height = 1.8
-radius = 0.35
+avoidance_enabled = true
 
 [node name="Footsteps" type="AudioStreamPlayer3D" parent="." unique_id=2124391244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)

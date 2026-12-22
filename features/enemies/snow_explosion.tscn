@@ -1,0 +1,201 @@
+[gd_scene load_steps=26 format=3]
+
+[ext_resource type="Script" path="res://features/enemies/snow_explosion.gd" id="1_script"]
+
+[sub_resource type="Curve" id="Curve_puff_scale"]
+_data = [Vector2(0, 0.5), 0.0, 0.0, 0, 0, Vector2(0.3, 1.35), 0.0, 0.0, 0, 0, Vector2(1, 0.3), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_puff_scale"]
+curve = SubResource("Curve_puff_scale")
+
+[sub_resource type="Curve" id="Curve_puff_alpha"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.65, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_puff_alpha"]
+curve = SubResource("Curve_puff_alpha")
+
+[sub_resource type="Gradient" id="Gradient_puff"]
+colors = PackedColorArray(1, 1, 1, 1, 0.82, 0.93, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture_puff"]
+gradient = SubResource("Gradient_puff")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_puff"]
+emission_shape = 1
+emission_sphere_radius = 0.6
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 2.5
+initial_velocity_max = 6.5
+gravity = Vector3(0, -3.5, 0)
+damping_min = 1.4
+damping_max = 3.0
+scale_min = 0.5
+scale_max = 1.15
+scale_curve = SubResource("CurveTexture_puff_scale")
+color_ramp = SubResource("GradientTexture_puff")
+alpha_curve = SubResource("CurveTexture_puff_alpha")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_puff"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_puff"]
+material = SubResource("StandardMaterial3D_puff")
+radius = 0.18
+height = 0.36
+radial_segments = 8
+rings = 4
+
+[sub_resource type="Curve" id="Curve_cloud_scale"]
+_data = [Vector2(0, 0.65), 0.0, 0.0, 0, 0, Vector2(0.45, 1.5), 0.0, 0.0, 0, 0, Vector2(1, 0.9), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_cloud_scale"]
+curve = SubResource("Curve_cloud_scale")
+
+[sub_resource type="Curve" id="Curve_cloud_alpha"]
+_data = [Vector2(0, 0.85), 0.0, 0.0, 0, 0, Vector2(0.55, 0.6), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_cloud_alpha"]
+curve = SubResource("Curve_cloud_alpha")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cloud"]
+emission_shape = 1
+emission_sphere_radius = 0.85
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.8
+initial_velocity_max = 3.0
+gravity = Vector3(0, -0.8, 0)
+damping_min = 1.0
+damping_max = 2.4
+scale_min = 0.9
+scale_max = 1.9
+scale_curve = SubResource("CurveTexture_cloud_scale")
+color_ramp = SubResource("GradientTexture_puff")
+alpha_curve = SubResource("CurveTexture_cloud_alpha")
+
+[sub_resource type="SphereMesh" id="SphereMesh_cloud"]
+material = SubResource("StandardMaterial3D_puff")
+radius = 0.3
+height = 0.6
+radial_segments = 8
+rings = 4
+
+[sub_resource type="Curve" id="Curve_chunk_scale"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 0.15), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_chunk_scale"]
+curve = SubResource("Curve_chunk_scale")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_chunks"]
+emission_shape = 1
+emission_sphere_radius = 0.45
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 5.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, -9.8, 0)
+scale_min = 0.7
+scale_max = 1.6
+scale_curve = SubResource("CurveTexture_chunk_scale")
+color = Color(0.96, 0.99, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chunk"]
+albedo_color = Color(0.95, 0.98, 1, 1)
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.7, 0.85, 1, 1)
+emission_energy_multiplier = 0.55
+
+[sub_resource type="SphereMesh" id="SphereMesh_chunk"]
+material = SubResource("StandardMaterial3D_chunk")
+radius = 0.055
+height = 0.11
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flash"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.9, 0.97, 1, 0.85)
+
+[sub_resource type="SphereMesh" id="SphereMesh_flash"]
+material = SubResource("StandardMaterial3D_flash")
+radius = 0.55
+height = 1.1
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shockwave"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.82, 0.93, 1, 0.62)
+cull_mode = 2
+
+[sub_resource type="TorusMesh" id="TorusMesh_shockwave"]
+material = SubResource("StandardMaterial3D_shockwave")
+inner_radius = 0.62
+outer_radius = 0.86
+rings = 32
+ring_segments = 8
+
+[node name="SnowExplosion" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Puff" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 60
+lifetime = 1.05
+one_shot = true
+explosiveness = 0.96
+fixed_fps = 60
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+process_material = SubResource("ParticleProcessMaterial_puff")
+draw_pass_1 = SubResource("SphereMesh_puff")
+
+[node name="Cloud" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 24
+lifetime = 1.35
+one_shot = true
+explosiveness = 0.92
+fixed_fps = 60
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+process_material = SubResource("ParticleProcessMaterial_cloud")
+draw_pass_1 = SubResource("SphereMesh_cloud")
+
+[node name="Chunks" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 30
+lifetime = 1.0
+one_shot = true
+explosiveness = 0.96
+fixed_fps = 60
+visibility_aabb = AABB(-5, -5, -5, 10, 10, 10)
+process_material = SubResource("ParticleProcessMaterial_chunks")
+draw_pass_1 = SubResource("SphereMesh_chunk")
+
+[node name="Flash" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_flash")
+
+[node name="Shockwave" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.68, 0)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_shockwave")
+
+[node name="FlashLight" type="OmniLight3D" parent="."]
+light_color = Color(0.74, 0.88, 1, 1)
+light_energy = 0.0
+omni_range = 9.0
+omni_attenuation = 1.1
