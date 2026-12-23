@@ -91,7 +91,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, 0.62)
 collision_mask = 0
 
 [node name="FrontWall" type="CollisionShape3D" parent="Collision" unique_id=1850983942]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013427734, 0.6049613, 0.062683105)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0013427734, 0.38600397, 0.062683105)
 shape = SubResource("BoxShape3D_long")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Collision" unique_id=1844227948]
@@ -104,5 +104,5 @@ visible = false
 mesh = SubResource("PrismMesh_c1t06")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Collision" unique_id=1665564937]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9769857, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7514336, 0)
 shape = SubResource("ConcavePolygonShape3D_iwq77")

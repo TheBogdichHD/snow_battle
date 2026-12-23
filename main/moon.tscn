@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bp43bbhcwks5u"]
+
+[ext_resource type="Texture2D" uid="uid://c8nrgfh5rcakf" path="res://main/moon.png" id="1_moon"]
+
+[node name="Moon" type="Sprite3D" unique_id=432179209]
+modulate = Color(0.94, 0.97, 1, 0.96)
+pixel_size = 0.02
+texture = ExtResource("1_moon")

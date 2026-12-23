@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://bdqogheew2ftr" path="res://models/lantern.glb" id="12_lantern"]
 [ext_resource type="Script" path="res://features/input/input_mode_detector.gd" id="13_input_mode"]
 [ext_resource type="Script" path="res://main/xr_input_visuals.gd" id="15_xr_input_visuals"]
+[ext_resource type="PackedScene" path="res://main/moon.tscn" id="16_moon"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_menu"]
 sky_top_color = Color(0.012, 0.03, 0.105, 1)
@@ -65,6 +66,9 @@ script = ExtResource("1_menu")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_menu")
 
+[node name="Moon" parent="." instance=ExtResource("16_moon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -85, 78, -170)
+
 [node name="MoonLight" type="DirectionalLight3D" parent="."]
 rotation = Vector3(-0.95, 0.55, 0)
 light_color = Color(0.68, 0.8, 1, 1)
@@ -72,6 +76,7 @@ light_energy = 1.35
 shadow_enabled = true
 shadow_blur = 1.6
 directional_shadow_max_distance = 25.0
+sky_mode = 1
 
 [node name="SnowFloor" type="MeshInstance3D" parent="."]
 mesh = SubResource("PlaneMesh_snow_menu")
@@ -236,6 +241,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.55)
 scene = ExtResource("4_panel")
 viewport_size = Vector2i(1000, 640)
 pixel_size = 0.001
-no_depth_test = true
+no_depth_test = false
 render_priority = 5
 enable_interactions = true

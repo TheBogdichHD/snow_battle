@@ -35,6 +35,7 @@
 [ext_resource type="Script" uid="uid://bp0unrl6eghqa" path="res://main/xr_input_visuals.gd" id="40_xr_input_visuals"]
 [ext_resource type="PackedScene" uid="uid://dcwibwtseri8h" path="res://addons/common/viewport_2d_in_3d/viewport_2d_in_3d.tscn" id="42_overlay_view"]
 [ext_resource type="PackedScene" uid="uid://cbeof2noq8rlc" path="res://main/ui/game_overlay_panel.tscn" id="43_overlay_panel"]
+[ext_resource type="PackedScene" uid="uid://gi5176rj517n" path="res://models/hatless_ralsei_plush/scene.gltf" id="44_4pcu1"]
 [ext_resource type="PackedScene" uid="uid://cqs8c3rq6cxvk" path="res://addons/common/viewport_2d_in_3d/function_pointer.tscn" id="44_pointer"]
 [ext_resource type="Script" uid="uid://bvr2ke1a81job" path="res://features/game/game_flow.gd" id="45_game_flow"]
 [ext_resource type="PackedScene" uid="uid://c2q5phg8w08o" path="res://addons/godot-xr-tools/functions/movement_jump.tscn" id="46_movement_jump"]
@@ -42,6 +43,7 @@
 [ext_resource type="PackedScene" path="res://main/ui/game_hud.tscn" id="48_game_hud"]
 [ext_resource type="PackedScene" uid="uid://vc4mgcqdgahg" path="res://main/ui/threat_marker_layer.tscn" id="49_threat_layer"]
 [ext_resource type="PackedScene" uid="uid://b7jyjxian1q5g" path="res://main/snow_cabin.tscn" id="50_snow_cabin"]
+[ext_resource type="PackedScene" uid="uid://bp43bbhcwks5u" path="res://main/moon.tscn" id="51_moon"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tvdja"]
 sky_top_color = Color(0.360784, 0.541176, 0.776471, 1)
@@ -62,6 +64,12 @@ ambient_light_source = 3
 ambient_light_energy = 1.15
 reflected_light_source = 2
 tonemap_mode = 1
+tonemap_exposure = 0.9
+fog_light_color = Color(0.18, 0.26, 0.44, 1)
+fog_light_energy = 0.65
+fog_density = 0.008
+fog_sky_affect = 0.32
+adjustment_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ui_pointer"]
 no_depth_test = true
@@ -175,15 +183,20 @@ light_color = Color(0.62655103, 0.7603033, 0.98301333, 1)
 light_energy = 0.181
 shadow_enabled = true
 shadow_blur = 1.6
+sky_mode = 1
 directional_shadow_max_distance = 30.0
 
 [node name="SnowBounceLight" type="DirectionalLight3D" parent="." unique_id=1777449174]
 transform = Transform3D(-0.866025, 0, -0.5, -0.211309, 0.906308, 0.365998, 0.453154, 0.422618, -0.784886, 0, 4.5, 0)
 light_color = Color(0.815686, 0.890196, 1, 1)
 light_energy = 0.45
+sky_mode = 1
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=363309352]
 environment = SubResource("Environment_fjqtr")
+
+[node name="Moon" parent="." unique_id=1465808108 instance=ExtResource("51_moon")]
+transform = Transform3D(0.8945947, 0, 0.44687837, 0, 1, 0, -0.44687837, 0, 0.8945947, -85, 78, -170)
 
 [node name="XROrigin3D" type="XROrigin3D" parent="." unique_id=2094485805]
 current = true
@@ -220,7 +233,7 @@ render_model_type = 1
 
 [node name="MovementTurn" parent="XROrigin3D/RightController" unique_id=1738934793 instance=ExtResource("37_movement_turn")]
 turn_mode = 2
-smooth_turn_speed = 1.5
+smooth_turn_speed = 1.7
 enabled = false
 
 [node name="MovementJump" parent="XROrigin3D/RightController" unique_id=2000000004 instance=ExtResource("46_movement_jump")]
@@ -462,7 +475,7 @@ scene = ExtResource("43_overlay_panel")
 viewport_size = Vector2i(1200, 975)
 pixel_size = 0.001
 render_priority = 20
-no_depth_test = true
+no_depth_test = false
 enable_interactions = false
 
 [node name="World" type="Node3D" parent="." unique_id=1363497586]
@@ -665,6 +678,9 @@ script = ExtResource("33_hand_shooter")
 
 [node name="LaunchSound" type="AudioStreamPlayer3D" parent="HandShooter" unique_id=926139234]
 stream = ExtResource("39_launch_explosive")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1352910538 instance=ExtResource("44_4pcu1")]
+transform = Transform3D(-0.16652523, 0, 0.18646541, 0, 0.25, 0, -0.18646541, 0, -0.16652523, -25.291285, 0.10372451, -5.676612)
 
 [connection signal="gesture_started" from="." to="XROrigin3D/MovementWalkingStick" method="_on_gesture_started"]
 [connection signal="gesture_started" from="." to="HandShooter" method="_on_gesture_started"]
