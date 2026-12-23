@@ -26,6 +26,7 @@ const PINCH_FINGERS := {
 
 @onready var left_hand_skeleton: OpenXRFbHandTrackingMesh = $XROrigin3D/LeftHandTracker/OpenXRFbHandTrackingMesh
 @onready var right_hand_skeleton: OpenXRFbHandTrackingMesh = $XROrigin3D/RightHandTracker/OpenXRFbHandTrackingMesh
+@onready var _player_body: XRToolsPlayerBody = get_node_or_null("XROrigin3D/PlayerBody") as XRToolsPlayerBody
 
 var fb_capsule_ext
 var left_capsules_loaded := false
@@ -37,11 +38,35 @@ var _left_menu_gesture_active := false
 func _ready() -> void:
 	super._ready()
 	MusicManager.play_game()
+	if _player_body and not _player_body.player_teleported.is_connected(_on_player_teleported):
+		_player_body.player_teleported.connect(_on_player_teleported)
 	var camera := get_node_or_null("XROrigin3D/XRCamera3D") as XRCamera3D
 	if camera:
 		camera.current = true
 		camera.process_mode = Node.PROCESS_MODE_ALWAYS
 		SceneTransition.sync_xr_camera(camera)
+	_reset_xr_interpolation()
+	_disable_tracking_interpolation()
+
+
+func _disable_tracking_interpolation() -> void:
+	var origin := get_node_or_null("XROrigin3D") as Node3D
+	if origin == null:
+		return
+	for node_name in [
+		"XRCamera3D",
+		"LeftController",
+		"RightController",
+		"LeftControllerAim",
+		"RightControllerAim",
+		"LeftHandAimController",
+		"RightHandAimController",
+		"LeftHandTracker",
+		"RightHandTracker",
+	]:
+		var node := origin.get_node_or_null(node_name) as Node3D
+		if node:
+			node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	if show_hand_capsules and xr_interface and xr_interface.is_initialized():
 		fb_capsule_ext = Engine.get_singleton("OpenXRFbHandTrackingCapsulesExtension")
 
@@ -55,6 +80,21 @@ func _ready() -> void:
 	right_hand_skeleton.openxr_fb_hand_tracking_mesh_ready.connect(
 		_add_mesh_group.bind(right_hand_skeleton, "hand_mesh_right")
 	)
+
+
+func _on_player_teleported(_delta_transform: Transform3D) -> void:
+	_reset_xr_interpolation()
+
+
+func _reset_xr_interpolation() -> void:
+	var origin := get_node_or_null("XROrigin3D") as Node3D
+	if origin:
+		origin.reset_physics_interpolation()
+	if _player_body:
+		_player_body.reset_physics_interpolation()
+	var camera := get_node_or_null("XROrigin3D/XRCamera3D") as Node3D
+	if camera:
+		camera.reset_physics_interpolation()
 
 
 func _add_mesh_group(p_parent: Node3D, p_group: String) -> void:

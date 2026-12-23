@@ -395,6 +395,7 @@ func _death_sequence() -> void:
 
 func _respawn() -> void:
 	global_transform = _spawn_transform
+	reset_physics_interpolation()
 	health = max_health
 	_dead = false
 	_attack_timer = 0.0

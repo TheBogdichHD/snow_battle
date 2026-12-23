@@ -151,10 +151,12 @@ func _ensure_active_camera() -> void:
 		return
 	origin.current = true
 	origin.process_mode = Node.PROCESS_MODE_ALWAYS
+	origin.reset_physics_interpolation()
 	var camera := origin.get_node_or_null("XRCamera3D") as XRCamera3D
 	if camera:
 		camera.current = true
 		camera.process_mode = Node.PROCESS_MODE_ALWAYS
+		camera.reset_physics_interpolation()
 		sync_xr_camera(camera)
 
 

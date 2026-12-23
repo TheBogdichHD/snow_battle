@@ -47,6 +47,8 @@ func _ready() -> void:
 		_vignette_material = vignette.material_override as ShaderMaterial
 	if _vignette_material:
 		_vignette_material.set_shader_parameter("tint", flash_color)
+		_vignette_material.set_shader_parameter("intensity", 0.0)
+		_vignette_material.set_shader_parameter("blackout", 0.0)
 
 
 func _process(delta: float) -> void:
@@ -107,6 +109,9 @@ func _death_and_respawn() -> void:
 		var body := _player_body as CharacterBody3D
 		if body:
 			body.velocity = Vector3.ZERO
+		_player_body.reset_physics_interpolation()
+	if _xr_origin:
+		_xr_origin.reset_physics_interpolation()
 	health = max_health
 	_dead = false
 	_invulnerable = 1.0

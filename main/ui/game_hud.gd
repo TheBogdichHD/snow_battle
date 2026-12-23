@@ -50,6 +50,9 @@ var _enemies_total := 0
 
 func _ready() -> void:
 	visible = false
+	# HUD is updated from live tracking every render frame; physics
+	# interpolation made it lag/jitter behind the hand.
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	call_deferred("_bind")
 
 

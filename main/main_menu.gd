@@ -31,6 +31,23 @@ func _ready() -> void:
 			camera.current = true
 			camera.process_mode = Node.PROCESS_MODE_ALWAYS
 			SceneTransition.sync_xr_camera(camera)
+		origin.reset_physics_interpolation()
+		if camera:
+			camera.reset_physics_interpolation()
+		for node_name in [
+			"XRCamera3D",
+			"LeftController",
+			"RightController",
+			"LeftControllerAim",
+			"RightControllerAim",
+			"LeftHandAimController",
+			"RightHandAimController",
+			"LeftHandTracker",
+			"RightHandTracker",
+		]:
+			var node := origin.get_node_or_null(node_name) as Node3D
+			if node:
+				node.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 
 	var menu_root: Control = _menu_view.get_scene_root()
 	if menu_root:
