@@ -412,7 +412,9 @@ func _apply_gameplay_active(active: bool) -> void:
 	var intro := _state == State.INTRO
 	var can_shoot := active or intro
 	if _player_body:
-		_player_body.enabled = active
+		# Can be called from physics callbacks (e.g. explosion damage); defer
+		# the collision shape toggle to avoid flushing-query errors.
+		_player_body.set_deferred("enabled", active)
 	if _locomotion:
 		if intro:
 			# Allow inspecting/toggling the walking sticks in the intro while

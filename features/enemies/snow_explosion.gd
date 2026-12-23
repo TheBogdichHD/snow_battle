@@ -18,7 +18,9 @@ func _ready() -> void:
 	_puff.emitting = true
 	_cloud.emitting = true
 	_chunks.emitting = true
-	_damage_player()
+	# Spawned from explosive body_entered callbacks; defer damage so game flow
+	# can safely disable the player body/collision shape outside query flushing.
+	call_deferred("_damage_player")
 	_animate_flash()
 	_animate_shockwave()
 	_animate_light()
