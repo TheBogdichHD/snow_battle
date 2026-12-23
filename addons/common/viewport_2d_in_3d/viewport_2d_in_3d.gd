@@ -52,6 +52,8 @@ var _pointer_pressed := false
 var _prev_intersection: Vector2 = NO_INTERSECTION
 var _prev_pressed_pos: Vector2
 var _prev_pressed_time: int = 0
+var _pointer_cursors: Dictionary = {}
+var _pointer_intersections: Dictionary = {}
 
 @onready var _quad: MeshInstance3D = $Quad
 @onready var _cursor: MeshInstance3D = $Cursor
@@ -207,23 +209,45 @@ func intersects_ray(p_origin: Vector3, p_direction: Vector3) -> Vector2:
 	return NO_INTERSECTION
 
 
+func _get_pointer_cursor(p_pointer: Node3D) -> MeshInstance3D:
+	var existing := _pointer_cursors.get(p_pointer) as MeshInstance3D
+	if is_instance_valid(existing):
+		return existing
+	var cursor := _cursor.duplicate() as MeshInstance3D
+	cursor.name = "Cursor_%d" % _pointer_cursors.size()
+	cursor.visible = false
+	add_child(cursor)
+	_pointer_cursors[p_pointer] = cursor
+	return cursor
+
+
+func _hide_pointer_cursor(p_pointer: Node3D) -> void:
+	var cursor := _pointer_cursors.get(p_pointer) as MeshInstance3D
+	if is_instance_valid(cursor):
+		cursor.visible = false
+	_pointer_intersections.erase(p_pointer)
+
+
 func pointer_intersects(p_pointer: Node3D) -> bool:
 	var pt := p_pointer.global_transform
 	var intersection := intersects_ray(pt.origin, -pt.basis.z)
 	if intersection != NO_INTERSECTION:
-		# If there was no current pointer, let's take this one.
-		if _pointer == null:
-			_pointer = p_pointer
-			_cursor.visible = true
+		var cursor_position := _intersect_to_global_pos(intersection, CURSOR_DISTANCE)
+		var cursor := _get_pointer_cursor(p_pointer)
+		cursor.global_position = cursor_position
+		cursor.visible = true
+		_pointer_intersections[p_pointer] = intersection
 
-		var cursor_position = _intersect_to_global_pos(intersection, CURSOR_DISTANCE)
 		if p_pointer.has_method("_update_pointer_length_for_intersection"):
 			p_pointer._update_pointer_length_for_intersection(cursor_position)
 
-		# If this pointer is the current pointer, then the cursor and mouse events move with it.
-		if p_pointer == _pointer:
-			_cursor.global_position = cursor_position
+		if _pointer == null:
+			_pointer = p_pointer
+			_prev_intersection = NO_INTERSECTION
 
+		# Every pointing ray keeps its own cursor dot; only the active pointer
+		# drives hover/motion events for the 2D UI.
+		if p_pointer == _pointer:
 			if _viewport and _prev_intersection:
 				var event := InputEventMouseMotion.new()
 				var from := _intersect_to_viewport_pos(_prev_intersection)
@@ -238,16 +262,16 @@ func pointer_intersects(p_pointer: Node3D) -> bool:
 
 		return true
 
-	# If this pointer is the current pointer, but there was no intersection, then that pointer
-	# should leave.
+	# While dragging, the active pointer may leave the panel and keeps the
+	# press until released.
+	if p_pointer == _pointer and _pointer_pressed:
+		return true
+
+	_hide_pointer_cursor(p_pointer)
 	if p_pointer == _pointer:
-		# Except if it's pressed - we'll hang on to it until it's released.
-		if _pointer_pressed:
-			return true
 		pointer_leave(p_pointer)
 
 	return false
-
 
 func _send_mouse_button_event(p_pressed: bool) -> void:
 	if not _viewport:
@@ -271,7 +295,7 @@ func _send_mouse_button_event(p_pressed: bool) -> void:
 
 
 func pointer_leave(p_pointer: Node3D) -> void:
-	# We only need to do anything, if the pointer leaving is the current pointer.
+	_hide_pointer_cursor(p_pointer)
 	if _pointer == p_pointer:
 		# If the pointer was pressed, then send the mouse event to release the button.
 		if _pointer_pressed and _prev_intersection != NO_INTERSECTION:
@@ -280,7 +304,6 @@ func pointer_leave(p_pointer: Node3D) -> void:
 		# And clear everything out.
 		_pointer = null
 		_pointer_pressed = false
-		_cursor.visible = false
 		_prev_intersection = NO_INTERSECTION
 		_prev_pressed_time = 0
 
