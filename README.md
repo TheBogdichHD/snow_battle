@@ -4,5 +4,5 @@
 
 Проект использует OpenXR и расширения Meta для трекинга рук, поэтому запускать его нужно на Quest 3 или в Meta XR Simulator.
 
-Видео:
-https://youtu.be/86PLc-HbtQ0
+## Геймплей:
+[![Геймплей](https://img.youtube.com/vi/86PLc-HbtQ0/0.jpg)](https://www.youtube.com/watch?v=86PLc-HbtQ0)
