@@ -72,12 +72,16 @@ fog_sky_affect = 0.32
 adjustment_enabled = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ui_pointer"]
+transparency = 1
+render_priority = 60
 no_depth_test = true
 shading_mode = 0
 albedo_color = Color(0.62, 0.92, 1, 0.95)
 disable_receive_shadows = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ui_pointer_pressed"]
+transparency = 1
+render_priority = 60
 no_depth_test = true
 shading_mode = 0
 albedo_color = Color(1, 0.84, 0.5, 1)

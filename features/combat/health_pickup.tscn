@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://lptvq56b24s0"]
+
+[ext_resource type="Script" uid="uid://bt1mtv6he07e7" path="res://features/combat/health_pickup.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://ih7rtdfkrb7h" path="res://features/ui/heart.png" id="2_heart"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+albedo_color = Color(1, 0.55, 0.78, 0.22)
+disable_receive_shadows = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_glow"]
+material = SubResource("StandardMaterial3D_glow")
+radius = 0.3
+height = 0.6
+radial_segments = 16
+rings = 8
+
+[node name="HealthPickup" type="Node3D" unique_id=1990831678]
+script = ExtResource("1_script")
+
+[node name="Glow" type="MeshInstance3D" parent="." unique_id=1901550884]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_glow")
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=1452242341]
+modulate = Color(1, 0.55, 0.75, 1)
+pixel_size = 0.0007
+billboard = 2
+alpha_cut = 1
+texture = ExtResource("2_heart")

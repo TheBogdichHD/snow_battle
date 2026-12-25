@@ -59,6 +59,7 @@ func set_pointer_offset(p_pointer_offset: float) -> void:
 
 
 func _ready() -> void:
+	_update_pointer_material()
 	_update_pointer_visibility()
 	_update_pointer_length(pointer_length)
 

@@ -28,6 +28,7 @@ var _mode: StringName = MODE_INTRO
 var _victory_time := 0.0
 var _victory_health := 0
 var _victory_max_health := 0
+var _victory_damage_taken := -1
 
 @onready var _background: Panel = $Background
 @onready var _title: Label = $Title
@@ -78,6 +79,7 @@ func set_mode(
 	elapsed_time: float = -1.0,
 	health_left: int = -1,
 	max_health: int = -1,
+	damage_taken: int = -1,
 ) -> void:
 	_mode = mode
 	if elapsed_time >= 0.0:
@@ -86,6 +88,8 @@ func set_mode(
 		_victory_health = health_left
 	if max_health > 0:
 		_victory_max_health = max_health
+	if damage_taken >= 0:
+		_victory_damage_taken = damage_taken
 	if is_node_ready():
 		_apply_mode()
 
@@ -99,14 +103,24 @@ func _update_victory_stats() -> void:
 	var max_health := maxi(_victory_max_health, 1)
 	var health := clampi(_victory_health, 0, max_health)
 	_time_label.text = _format_time(_victory_time)
-	_lives_label.text = "%d / %d" % [health, max_health]
+	var damage_taken := (
+		maxi(0, _victory_damage_taken)
+		if _victory_damage_taken >= 0
+		else maxi(0, max_health - health)
+	)
+	_lives_label.text = str(damage_taken)
 	_lives_label.add_theme_color_override(
 		"font_color",
-		Color(0.72, 1.0, 0.84, 1.0) if health >= max_health else Color(1.0, 0.68, 0.82, 1.0),
+		Color(0.72, 1.0, 0.84, 1.0) if damage_taken == 0 else Color(1.0, 0.62, 0.5, 1.0),
 	)
 
-	# Cuphead-style grade: time and remaining health both contribute points.
-	var health_points := roundi(5.0 * float(health) / float(max_health))
+	# Cuphead-style grade: time and total damage taken both contribute points.
+	# Healing pickups restore health but do not erase damage from the grade.
+	var health_points := clampi(
+		5 - roundi(5.0 * float(damage_taken) / float(max_health)),
+		0,
+		5,
+	)
 	var time_points := 0
 	if _victory_time <= 150.0:
 		time_points = 5
@@ -180,16 +194,19 @@ func _apply_mode() -> void:
 	var title_color := COL_TITLE
 	match _mode:
 		MODE_INTRO:
-			_title.text = "Снежная арена"
+			_title.text = "Snow Battle"
 			_subtitle.text = "Уничтожьте все волны врагов"
 		MODE_DEFEAT:
 			_title.text = "Поражение"
-			_subtitle.text = "Не удалось пережить все волны"
+			if _victory_damage_taken >= 0:
+				_subtitle.text = "Получено урона: %d" % _victory_damage_taken
+			else:
+				_subtitle.text = "Не удалось пережить все волны"
 			_retry_button.text = "Попробовать снова"
 			title_color = COL_DANGER
 		MODE_VICTORY:
 			_title.text = "Победа!"
-			_subtitle.text = "Все волны отбиты!"
+			_subtitle.text = ""
 			_retry_button.text = "Сыграть ещё"
 			title_color = COL_GOLD
 		_:

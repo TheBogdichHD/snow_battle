@@ -11,6 +11,7 @@ const NUTCRACKER_SCENE := preload("res://features/enemies/nutcracker_enemy.tscn"
 const REINDEER_SCENE := preload("res://features/enemies/reindeer_enemy.tscn")
 const GINGERBREAD_SCENE := preload("res://features/enemies/gingerbread_enemy.tscn")
 const SPAWN_AURA_SCENE := preload("res://features/enemies/spawn_aura.tscn")
+const HEALTH_PICKUP_SCENE := preload("res://features/combat/health_pickup.tscn")
 
 enum State {
 	INTRO,
@@ -37,6 +38,8 @@ const PAUSE_GESTURES: Array[StringName] = [
 	&"menu_button",
 	&"menu_pressed",
 ]
+
+@export_range(0.0, 1.0, 0.01) var health_drop_chance := 0.15
 
 var _state: State = State.INTRO
 var _wave_index := -1
@@ -159,9 +162,11 @@ func _on_player_died() -> void:
 		_set_state(State.DEFEAT)
 
 
-func _on_enemy_died(_enemy: Enemy) -> void:
+func _on_enemy_died(enemy: Enemy) -> void:
 	if _state != State.PLAYING:
 		return
+	if enemy != null:
+		_maybe_drop_health(enemy.global_position)
 	_enemies_remaining = maxi(0, _enemies_remaining - 1)
 	enemies_remaining_changed.emit(_enemies_remaining)
 	if _hud and _hud.has_method("set_enemies_remaining"):
@@ -174,6 +179,16 @@ func _on_enemy_died(_enemy: Enemy) -> void:
 	else:
 		_victory_pending = true
 		_finish_after_delay()
+
+
+func _maybe_drop_health(at: Vector3) -> void:
+	if _rng.randf() >= health_drop_chance:
+		return
+	var pickup := HEALTH_PICKUP_SCENE.instantiate() as Node3D
+	if pickup == null:
+		return
+	_enemies_root.add_child(pickup)
+	pickup.global_position = Vector3(at.x, 0.85, at.z)
 
 
 func _wait_while_paused() -> void:
@@ -441,6 +456,9 @@ func _apply_gameplay_active(active: bool) -> void:
 			projectile.process_mode = (
 				Node.PROCESS_MODE_INHERIT if can_shoot else Node.PROCESS_MODE_DISABLED
 			)
+	for pickup in get_tree().get_nodes_in_group("health_pickups"):
+		if is_instance_valid(pickup):
+			pickup.set_process(active)
 
 
 func _set_hud_active(active: bool) -> void:
@@ -461,11 +479,13 @@ func _apply_overlay_visibility(overlay_visible: bool) -> void:
 		if overlay_panel and overlay_panel.has_method("set_mode"):
 			var mode := _overlay_mode()
 			var is_victory := mode == &"victory"
+			var is_end := is_victory or mode == &"defeat"
 			overlay_panel.set_mode(
 				mode,
 				_elapsed_time if is_victory else -1.0,
 				_player_health.health if is_victory else -1,
 				_player_health.max_health if is_victory else -1,
+				_player_health.total_damage_taken if is_end else -1,
 			)
 
 

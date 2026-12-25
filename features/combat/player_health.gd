@@ -17,6 +17,7 @@ signal died
 @export var fall_death_height: float = -8.0
 
 var health: int
+var total_damage_taken := 0
 
 var _invulnerable := 0.0
 var _flash_tween: Tween
@@ -35,6 +36,7 @@ var _vignette_material: ShaderMaterial
 func _ready() -> void:
 	add_to_group("player_health")
 	health = max_health
+	total_damage_taken = 0
 	_hit_audio.volume_db = hit_volume_db
 	_xr_origin = get_parent() as Node3D
 	_player_body = get_tree().get_first_node_in_group("player_body") as Node3D
@@ -62,7 +64,9 @@ func _process(delta: float) -> void:
 func take_damage(amount: int = 1, _source: Node = null) -> void:
 	if _dead or health <= 0 or _invulnerable > 0.0:
 		return
+	var previous_health := health
 	health = maxi(health - amount, 0)
+	total_damage_taken += previous_health - health
 	_invulnerable = invulnerability
 	health_changed.emit(health, max_health)
 	damaged.emit(amount)

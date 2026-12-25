@@ -49,12 +49,16 @@ material = SubResource("ShaderMaterial_snow_menu")
 size = Vector2(80, 80)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pointer"]
+transparency = 1
+render_priority = 60
 shading_mode = 0
 no_depth_test = true
 disable_receive_shadows = true
 albedo_color = Color(0.62, 0.92, 1, 0.95)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pointer_pressed"]
+transparency = 1
+render_priority = 60
 shading_mode = 0
 no_depth_test = true
 disable_receive_shadows = true
